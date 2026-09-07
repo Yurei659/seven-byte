@@ -1,6 +1,6 @@
 "use client";
 
-import { motion } from "framer-motion";
+import { motion, useReducedMotion } from "framer-motion";
 import { Container } from "@/components/ui/Container";
 import { SectionLabel } from "@/components/ui/SectionLabel";
 import { SectionReveal } from "@/components/ui/SectionReveal";
@@ -12,6 +12,8 @@ const pillars = [
 ] as const;
 
 export function About() {
+  const reducedMotion = useReducedMotion();
+
   return (
     <section
       id="about"
@@ -56,13 +58,21 @@ export function About() {
                   <div className="relative h-40 w-40 sm:h-52 sm:w-52">
                     <motion.div
                       className="absolute inset-0 rounded-full border border-cyan/25"
-                      animate={{ rotate: 360 }}
-                      transition={{ duration: 28, ease: "linear", repeat: Infinity }}
+                      animate={reducedMotion ? undefined : { rotate: 360 }}
+                      transition={
+                        reducedMotion
+                          ? undefined
+                          : { duration: 28, ease: "linear", repeat: Infinity }
+                      }
                     />
                     <motion.div
                       className="absolute inset-6 rounded-full border border-primary/30"
-                      animate={{ rotate: -360 }}
-                      transition={{ duration: 22, ease: "linear", repeat: Infinity }}
+                      animate={reducedMotion ? undefined : { rotate: -360 }}
+                      transition={
+                        reducedMotion
+                          ? undefined
+                          : { duration: 22, ease: "linear", repeat: Infinity }
+                      }
                     />
                     <div className="absolute inset-14 rounded-full bg-gradient-to-br from-primary/35 to-cyan/25 blur-md" />
                     <div className="absolute inset-0 flex items-center justify-center">
