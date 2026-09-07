@@ -1,0 +1,148 @@
+@import "tailwindcss";
+
+:root {
+  --background: #080b12;
+  --background-secondary: #111827;
+  --primary: #3b82f6;
+  --cyan: #22d3ee;
+  --text: #f8fafc;
+  --muted: #94a3b8;
+  --glass: rgba(17, 24, 39, 0.55);
+  --border: rgba(148, 163, 184, 0.14);
+  --glow: rgba(59, 130, 246, 0.35);
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-surface: var(--background-secondary);
+  --color-primary: var(--primary);
+  --color-cyan: var(--cyan);
+  --color-foreground: var(--text);
+  --color-muted: var(--muted);
+  --font-display: var(--font-space-grotesk);
+  --font-sans: var(--font-inter);
+  --font-jp: var(--font-noto-sans-jp);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  min-height: 100%;
+  background: var(--background);
+  color: var(--text);
+  font-family: var(--font-inter), var(--font-noto-sans-jp), sans-serif;
+  overflow-x: hidden;
+}
+
+::selection {
+  background: rgba(59, 130, 246, 0.35);
+  color: #f8fafc;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button {
+  font: inherit;
+}
+
+.font-display {
+  font-family: var(--font-space-grotesk), var(--font-noto-sans-jp), sans-serif;
+}
+
+.font-jp {
+  font-family: var(--font-noto-sans-jp), var(--font-inter), sans-serif;
+}
+
+.grid-overlay {
+  background-image:
+    linear-gradient(rgba(148, 163, 184, 0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(148, 163, 184, 0.04) 1px, transparent 1px);
+  background-size: 72px 72px;
+  mask-image: radial-gradient(ellipse at center, black 20%, transparent 75%);
+}
+
+.glass {
+  background: var(--glass);
+  border: 1px solid var(--border);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+}
+
+.glow-line {
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(34, 211, 238, 0.45),
+    rgba(59, 130, 246, 0.45),
+    transparent
+  );
+}
+
+.text-gradient {
+  background: linear-gradient(135deg, #f8fafc 0%, #94a3b8 55%, #22d3ee 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.tech-cursor,
+.tech-cursor * {
+  cursor: none !important;
+}
+
+@media (pointer: coarse) {
+  .tech-cursor,
+  .tech-cursor * {
+    cursor: auto !important;
+  }
+}
+
+@keyframes float-soft {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-8px);
+  }
+}
+
+@keyframes pulse-glow {
+  0%,
+  100% {
+    opacity: 0.35;
+  }
+  50% {
+    opacity: 0.7;
+  }
+}
+
+.animate-float-soft {
+  animation: float-soft 6s ease-in-out infinite;
+}
+
+.animate-pulse-glow {
+  animation: pulse-glow 4s ease-in-out infinite;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
