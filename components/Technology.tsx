@@ -7,6 +7,7 @@ import { Container } from "@/components/ui/Container";
 import { SectionLabel } from "@/components/ui/SectionLabel";
 import { SectionReveal } from "@/components/ui/SectionReveal";
 import { SceneFallback } from "@/components/3d/SceneFallback";
+import { SectionCTA } from "@/components/ui/SectionCTA";
 import { useInView } from "@/lib/useInView";
 
 const TechnologyFlow = dynamic(
@@ -66,6 +67,11 @@ export function Technology() {
             </div>
           </div>
         </SectionReveal>
+
+        <SectionCTA
+          title="アイデアを、実行可能な仕組みへ。"
+          description="現状の業務課題から、最適な実装ステップをご提案します。"
+        />
       </Container>
     </section>
   );

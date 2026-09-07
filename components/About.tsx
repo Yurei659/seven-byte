@@ -45,12 +45,12 @@ export function About() {
             <SectionReveal delay={0.08}>
               <div className="mt-6 max-w-lg space-y-4 font-jp text-sm leading-relaxed text-muted sm:text-base">
                 <p>
-                  Seven Byteは、AI・業務自動化・システム開発を通じて、
-                  企業が抱える課題をテクノロジーで解決する会社です。
+                  Seven Byteは、企業の業務課題に向き合うテクノロジーパートナーです。
+                  AI・業務自動化・システム開発を通じて、日々の業務をよりスマートに整えます。
                 </p>
                 <p>
                   単にシステムを作るのではなく、業務を理解し、仕組みを設計し、
-                  ビジネスそのものをよりスマートに変えていきます。
+                  ビジネスそのものをより扱いやすく変えていきます。
                 </p>
               </div>
             </SectionReveal>

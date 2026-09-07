@@ -6,6 +6,7 @@ import { Container } from "@/components/ui/Container";
 import { SectionLabel } from "@/components/ui/SectionLabel";
 import { SectionReveal } from "@/components/ui/SectionReveal";
 import { ServiceIcon } from "@/components/ui/ServiceIcon";
+import { SectionCTA } from "@/components/ui/SectionCTA";
 
 const icons = [
   <svg key="ai" viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="1.4" aria-hidden>
@@ -84,6 +85,11 @@ export function Services() {
             </SectionReveal>
           ))}
         </div>
+
+        <SectionCTA
+          title="どのサービスから始めるべきか、一緒に整理します。"
+          description="AI・業務自動化・システム開発のご相談は、お気軽にお問い合わせください。"
+        />
       </Container>
     </section>
   );

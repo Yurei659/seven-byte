@@ -1,10 +1,11 @@
 "use client";
 
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { Button } from "@/components/ui/Button";
 import { Container } from "@/components/ui/Container";
 import { SectionReveal } from "@/components/ui/SectionReveal";
 import { SceneFallback } from "@/components/3d/SceneFallback";
+import { CONTACT_LIMITS } from "@/lib/contact";
 import { cn } from "@/lib/utils";
 
 type FormState = "idle" | "loading" | "success" | "error";
@@ -14,6 +15,7 @@ type FormData = {
   company: string;
   email: string;
   message: string;
+  website: string;
 };
 
 const initialData: FormData = {
@@ -21,27 +23,26 @@ const initialData: FormData = {
   company: "",
   email: "",
   message: "",
+  website: "",
 };
 
-function isValidEmail(value: string) {
-  return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value);
-}
+const SUCCESS_MESSAGE =
+  "お問い合わせありがとうございます。\n内容を確認のうえ、担当者よりご連絡いたします。";
 
-/**
- * Client-side contact form prepared for future API integration.
- * No backend endpoint is invented — submit currently validates and
- * resolves locally so UI states (loading/success/error) can be verified.
- */
+const ERROR_MESSAGE =
+  "送信に失敗しました。\n時間をおいて、もう一度お試しください。";
+
 export function Contact() {
   const [data, setData] = useState<FormData>(initialData);
   const [state, setState] = useState<FormState>("idle");
   const [errorMessage, setErrorMessage] = useState("");
+  const submittingRef = useRef(false);
 
   const onChange =
     (field: keyof FormData) =>
     (event: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
       setData((prev) => ({ ...prev, [field]: event.target.value }));
-      if (state === "error") {
+      if (state === "error" || state === "success") {
         setState("idle");
         setErrorMessage("");
       }
@@ -49,6 +50,7 @@ export function Contact() {
 
   const onSubmit = async (event: React.FormEvent<HTMLFormElement>) => {
     event.preventDefault();
+    if (submittingRef.current || state === "loading") return;
 
     if (!data.name.trim() || !data.email.trim() || !data.message.trim()) {
       setState("error");
@@ -56,24 +58,46 @@ export function Contact() {
       return;
     }
 
-    if (!isValidEmail(data.email.trim())) {
+    if (data.message.trim().length > CONTACT_LIMITS.message.max) {
       setState("error");
-      setErrorMessage("メールアドレスの形式をご確認ください。");
+      setErrorMessage(`ご相談内容は${CONTACT_LIMITS.message.max}文字以内で入力してください。`);
       return;
     }
 
+    submittingRef.current = true;
     setState("loading");
     setErrorMessage("");
 
     try {
-      // Future integration point:
-      // await fetch("/api/contact", { method: "POST", body: JSON.stringify(data) })
-      await new Promise((resolve) => setTimeout(resolve, 700));
+      const response = await fetch("/api/contact", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          name: data.name,
+          company: data.company,
+          email: data.email,
+          message: data.message,
+          website: data.website,
+        }),
+      });
+
+      const payload = (await response.json().catch(() => null)) as
+        | { ok?: boolean; error?: string }
+        | null;
+
+      if (!response.ok || !payload?.ok) {
+        setState("error");
+        setErrorMessage(payload?.error || ERROR_MESSAGE);
+        return;
+      }
+
       setState("success");
       setData(initialData);
     } catch {
       setState("error");
-      setErrorMessage("送信に失敗しました。時間をおいて再度お試しください。");
+      setErrorMessage(ERROR_MESSAGE);
+    } finally {
+      submittingRef.current = false;
     }
   };
 
@@ -114,7 +138,7 @@ export function Contact() {
           <form
             onSubmit={onSubmit}
             noValidate
-            className="glass rounded-2xl p-6 sm:p-8"
+            className="glass rounded-2xl p-5 sm:p-8"
             aria-describedby="contact-status"
           >
             <div className="grid gap-5 sm:grid-cols-2">
@@ -125,6 +149,8 @@ export function Contact() {
                 value={data.name}
                 onChange={onChange("name")}
                 autoComplete="name"
+                maxLength={CONTACT_LIMITS.name.max}
+                disabled={state === "loading"}
               />
               <Field
                 id="contact-company"
@@ -132,6 +158,8 @@ export function Contact() {
                 value={data.company}
                 onChange={onChange("company")}
                 autoComplete="organization"
+                maxLength={CONTACT_LIMITS.company.max}
+                disabled={state === "loading"}
               />
             </div>
 
@@ -144,6 +172,8 @@ export function Contact() {
                 value={data.email}
                 onChange={onChange("email")}
                 autoComplete="email"
+                maxLength={CONTACT_LIMITS.email.max}
+                disabled={state === "loading"}
               />
             </div>
 
@@ -159,28 +189,61 @@ export function Contact() {
                 name="message"
                 required
                 rows={5}
+                maxLength={CONTACT_LIMITS.message.max}
                 value={data.message}
                 onChange={onChange("message")}
-                className="w-full resize-y rounded-xl border border-white/10 bg-white/[0.03] px-4 py-3 font-jp text-sm text-foreground outline-none transition-colors placeholder:text-muted/50 focus:border-cyan/40 focus:ring-1 focus:ring-cyan/30"
+                disabled={state === "loading"}
+                className="w-full resize-y rounded-xl border border-white/10 bg-white/[0.03] px-4 py-3 font-jp text-sm text-foreground outline-none transition-colors placeholder:text-muted/50 focus:border-cyan/40 focus:ring-1 focus:ring-cyan/30 disabled:opacity-60"
                 placeholder="ご相談内容をご記入ください"
+              />
+              <p className="mt-2 text-right font-display text-[10px] tracking-wide text-muted/60">
+                {data.message.length}/{CONTACT_LIMITS.message.max}
+              </p>
+            </div>
+
+            {/* Honeypot — hidden from users, visible to bots */}
+            <div className="absolute -left-[9999px] top-auto h-0 w-0 overflow-hidden" aria-hidden>
+              <label htmlFor="contact-website">Website</label>
+              <input
+                id="contact-website"
+                name="website"
+                type="text"
+                tabIndex={-1}
+                autoComplete="off"
+                value={data.website}
+                onChange={onChange("website")}
               />
             </div>
 
             <div className="mt-7 flex flex-col items-stretch gap-4 sm:flex-row sm:items-center sm:justify-between">
-              <Button type="submit" loading={state === "loading"} className="sm:min-w-[180px]">
+              <Button
+                type="submit"
+                loading={state === "loading"}
+                disabled={state === "loading"}
+                className="min-h-12 w-full sm:w-auto sm:min-w-[180px]"
+              >
                 {state === "loading" ? "送信中..." : "送信する"}
               </Button>
-              <p id="contact-status" className="font-jp text-sm" role="status" aria-live="polite">
+              <div
+                id="contact-status"
+                className="font-jp text-sm leading-relaxed"
+                role="status"
+                aria-live="polite"
+                aria-atomic="true"
+              >
                 {state === "success" && (
-                  <span className="text-cyan">お問い合わせ内容を受け付けました。</span>
+                  <p className="text-cyan whitespace-pre-line">{SUCCESS_MESSAGE}</p>
                 )}
                 {state === "error" && (
-                  <span className="text-red-300">{errorMessage}</span>
+                  <p className="text-red-300 whitespace-pre-line">{errorMessage || ERROR_MESSAGE}</p>
                 )}
                 {state === "idle" && (
-                  <span className="text-muted/70">必須項目をご入力のうえ送信してください。</span>
+                  <p className="text-muted/70">必須項目をご入力のうえ送信してください。</p>
                 )}
-              </p>
+                {state === "loading" && (
+                  <p className="text-muted">送信処理中です…</p>
+                )}
+              </div>
             </div>
           </form>
         </SectionReveal>
@@ -197,6 +260,8 @@ function Field({
   required = false,
   type = "text",
   autoComplete,
+  maxLength,
+  disabled,
 }: {
   id: string;
   label: string;
@@ -205,6 +270,8 @@ function Field({
   required?: boolean;
   type?: string;
   autoComplete?: string;
+  maxLength?: number;
+  disabled?: boolean;
 }) {
   return (
     <div>
@@ -220,9 +287,11 @@ function Field({
         value={value}
         onChange={onChange}
         autoComplete={autoComplete}
+        maxLength={maxLength}
+        disabled={disabled}
         className={cn(
-          "w-full rounded-xl border border-white/10 bg-white/[0.03] px-4 py-3 font-jp text-sm text-foreground outline-none transition-colors",
-          "placeholder:text-muted/50 focus:border-cyan/40 focus:ring-1 focus:ring-cyan/30",
+          "min-h-12 w-full rounded-xl border border-white/10 bg-white/[0.03] px-4 py-3 font-jp text-sm text-foreground outline-none transition-colors",
+          "placeholder:text-muted/50 focus:border-cyan/40 focus:ring-1 focus:ring-cyan/30 disabled:opacity-60",
         )}
       />
     </div>

@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Inter, Noto_Sans_JP, Space_Grotesk } from "next/font/google";
 import { SITE } from "@/lib/constants";
+import { absoluteUrl, getSiteUrl } from "@/lib/site";
 import "./globals.css";
 
 const spaceGrotesk = Space_Grotesk({
@@ -22,10 +23,16 @@ const notoSansJP = Noto_Sans_JP({
   display: "swap",
 });
 
+const siteUrl = getSiteUrl();
+
 export const metadata: Metadata = {
-  metadataBase: new URL("https://sevenbyte.jp"),
-  title: SITE.title,
+  metadataBase: new URL(siteUrl),
+  title: {
+    default: SITE.title,
+    template: `%s | ${SITE.name}`,
+  },
   description: SITE.metaDescription,
+  applicationName: SITE.name,
   keywords: [
     "Seven Byte",
     "AI",
@@ -33,10 +40,11 @@ export const metadata: Metadata = {
     "システム開発",
     "デジタルトランスフォーメーション",
     "テクノロジー",
-    "企業",
+    "企業向けシステム",
   ],
-  authors: [{ name: "Seven Byte" }],
-  creator: "Seven Byte",
+  authors: [{ name: SITE.name }],
+  creator: SITE.name,
+  publisher: SITE.name,
   alternates: {
     canonical: "/",
   },
@@ -46,7 +54,7 @@ export const metadata: Metadata = {
     type: "website",
     locale: "ja_JP",
     siteName: SITE.name,
-    url: "/",
+    url: absoluteUrl("/"),
   },
   twitter: {
     card: "summary_large_image",
@@ -56,10 +64,17 @@ export const metadata: Metadata = {
   robots: {
     index: true,
     follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      "max-image-preview": "large",
+      "max-snippet": -1,
+    },
   },
   icons: {
     icon: "/favicon.ico",
   },
+  category: "technology",
 };
 
 export const viewport: Viewport = {
@@ -69,13 +84,35 @@ export const viewport: Viewport = {
   initialScale: 1,
 };
 
+function OrganizationJsonLd() {
+  const data = {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    name: SITE.name,
+    url: absoluteUrl("/"),
+    description: SITE.metaDescription,
+    slogan: SITE.slogan,
+    knowsAbout: ["AI", "業務自動化", "システム開発"],
+  };
+
+  return (
+    <script
+      type="application/ld+json"
+      dangerouslySetInnerHTML={{ __html: JSON.stringify(data) }}
+    />
+  );
+}
+
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="ja"
       className={`${spaceGrotesk.variable} ${inter.variable} ${notoSansJP.variable} h-full antialiased`}
     >
-      <body className="min-h-full bg-background text-foreground">{children}</body>
+      <body className="min-h-full bg-background text-foreground">
+        <OrganizationJsonLd />
+        {children}
+      </body>
     </html>
   );
 }

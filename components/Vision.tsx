@@ -5,6 +5,7 @@ import { Container } from "@/components/ui/Container";
 import { SectionLabel } from "@/components/ui/SectionLabel";
 import { SectionReveal } from "@/components/ui/SectionReveal";
 import { SceneFallback } from "@/components/3d/SceneFallback";
+import { SectionCTA } from "@/components/ui/SectionCTA";
 import { useInView } from "@/lib/useInView";
 
 const VisionNetwork = dynamic(
@@ -68,6 +69,11 @@ export function Vision() {
             </div>
           </SectionReveal>
         </div>
+
+        <SectionCTA
+          title="次の一歩を、テクノロジーで。"
+          description="まずは課題と目標を共有ください。最適な進め方をご提案します。"
+        />
       </Container>
     </section>
   );

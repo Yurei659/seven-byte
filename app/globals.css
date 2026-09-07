@@ -45,6 +45,13 @@ body {
   overflow-x: hidden;
 }
 
+img,
+canvas,
+svg,
+video {
+  max-width: 100%;
+}
+
 ::selection {
   background: rgba(59, 130, 246, 0.35);
   color: #f8fafc;
