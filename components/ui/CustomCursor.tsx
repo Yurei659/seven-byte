@@ -5,8 +5,20 @@ import { useEffect, useState, useSyncExternalStore } from "react";
 
 function useCanUseCustomCursor() {
   return useSyncExternalStore(
-    () => () => undefined,
-    () => !window.matchMedia("(pointer: coarse)").matches,
+    (onStoreChange) => {
+      const media = window.matchMedia("(pointer: coarse)");
+      const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
+      const update = () => onStoreChange();
+      media.addEventListener("change", update);
+      motion.addEventListener("change", update);
+      return () => {
+        media.removeEventListener("change", update);
+        motion.removeEventListener("change", update);
+      };
+    },
+    () =>
+      !window.matchMedia("(pointer: coarse)").matches &&
+      !window.matchMedia("(prefers-reduced-motion: reduce)").matches,
     () => false,
   );
 }
@@ -18,6 +30,7 @@ export function CustomCursor() {
   const springX = useSpring(x, { stiffness: 320, damping: 28, mass: 0.4 });
   const springY = useSpring(y, { stiffness: 320, damping: 28, mass: 0.4 });
   const [hovering, setHovering] = useState(false);
+  const [hidden, setHidden] = useState(false);
 
   useEffect(() => {
     if (!enabled) return;
@@ -30,8 +43,12 @@ export function CustomCursor() {
 
     const onOver = (event: MouseEvent) => {
       const target = event.target as HTMLElement | null;
-      const interactive = target?.closest("a, button, [data-cursor='interactive']");
-      setHovering(Boolean(interactive));
+      const interactive = target?.closest(
+        "a, button, [data-cursor='interactive'], input, textarea, select, label",
+      );
+      const editable = target?.closest("input, textarea, select, [contenteditable='true']");
+      setHovering(Boolean(interactive) && !editable);
+      setHidden(Boolean(editable));
     };
 
     window.addEventListener("mousemove", move, { passive: true });
@@ -44,7 +61,7 @@ export function CustomCursor() {
     };
   }, [enabled, x, y]);
 
-  if (!enabled) return null;
+  if (!enabled || hidden) return null;
 
   return (
     <>

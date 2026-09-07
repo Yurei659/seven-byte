@@ -1,6 +1,6 @@
 "use client";
 
-import { motion, type Variants } from "framer-motion";
+import { motion, useReducedMotion, type Variants } from "framer-motion";
 import { cn } from "@/lib/utils";
 
 type SectionRevealProps = {
@@ -13,12 +13,12 @@ type SectionRevealProps = {
 const getVariants = (direction: SectionRevealProps["direction"]): Variants => {
   const offset =
     direction === "left"
-      ? { x: -28, y: 0 }
+      ? { x: -24, y: 0 }
       : direction === "right"
-        ? { x: 28, y: 0 }
+        ? { x: 24, y: 0 }
         : direction === "none"
           ? { x: 0, y: 0 }
-          : { x: 0, y: 28 };
+          : { x: 0, y: 24 };
 
   return {
     hidden: { opacity: 0, ...offset },
@@ -32,15 +32,21 @@ export function SectionReveal({
   delay = 0,
   direction = "up",
 }: SectionRevealProps) {
+  const reducedMotion = useReducedMotion();
+
+  if (reducedMotion) {
+    return <div className={cn(className)}>{children}</div>;
+  }
+
   return (
     <motion.div
       className={cn(className)}
       variants={getVariants(direction)}
       initial="hidden"
       whileInView="visible"
-      viewport={{ once: true, amount: 0.25 }}
+      viewport={{ once: true, amount: 0.2 }}
       transition={{
-        duration: 0.75,
+        duration: 0.65,
         delay,
         ease: [0.22, 1, 0.36, 1],
       }}

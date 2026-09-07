@@ -23,6 +23,7 @@ const notoSansJP = Noto_Sans_JP({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://sevenbyte.jp"),
   title: SITE.title,
   description: SITE.metaDescription,
   keywords: [
@@ -30,17 +31,22 @@ export const metadata: Metadata = {
     "AI",
     "業務自動化",
     "システム開発",
+    "デジタルトランスフォーメーション",
     "テクノロジー",
     "企業",
-    "イノベーション",
   ],
   authors: [{ name: "Seven Byte" }],
+  creator: "Seven Byte",
+  alternates: {
+    canonical: "/",
+  },
   openGraph: {
     title: SITE.title,
     description: SITE.metaDescription,
     type: "website",
     locale: "ja_JP",
     siteName: SITE.name,
+    url: "/",
   },
   twitter: {
     card: "summary_large_image",
@@ -50,6 +56,9 @@ export const metadata: Metadata = {
   robots: {
     index: true,
     follow: true,
+  },
+  icons: {
+    icon: "/favicon.ico",
   },
 };
 

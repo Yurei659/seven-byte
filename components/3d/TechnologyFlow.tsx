@@ -125,15 +125,15 @@ export function TechnologyFlow() {
   const isMobile = useIsMobile();
 
   if (!webgl) {
-    return <SceneFallback label="AI → BUSINESS" />;
+    return <SceneFallback label="IDEA → GROWTH" />;
   }
 
   return (
     <div className="h-full w-full">
-      <Suspense fallback={<SceneFallback label="AI → BUSINESS" />}>
+      <Suspense fallback={<SceneFallback label="IDEA → GROWTH" />}>
         <Canvas
-          dpr={isMobile ? [1, 1.2] : [1, 1.6]}
-          camera={{ position: [0, 0, 5.2], fov: 40 }}
+          dpr={isMobile ? [1, 1.2] : [1, 1.55]}
+          camera={{ position: [0, 0, isMobile ? 5.6 : 5.4], fov: 40 }}
           gl={{ antialias: !isMobile, alpha: true, premultipliedAlpha: false }}
           style={{ background: "transparent" }}
           onCreated={({ gl }) => {

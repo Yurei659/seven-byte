@@ -21,37 +21,53 @@ export function Vision() {
       className="relative overflow-hidden py-24 sm:py-32"
       aria-labelledby="vision-title"
     >
-      <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(59,130,246,0.12),transparent_55%)]" />
+      <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(59,130,246,0.1),transparent_55%)]" />
 
       <Container className="relative">
-        <SectionLabel number="04" label="VISION" />
-        <SectionReveal>
-          <h2
-            id="vision-title"
-            className="max-w-4xl font-jp text-3xl leading-tight font-medium tracking-tight text-foreground sm:text-4xl lg:text-5xl"
-          >
-            テクノロジーで、
-            <br />
-            ビジネスの未来を変える。
-          </h2>
-        </SectionReveal>
-
-        <SectionReveal delay={0.12} className="mt-12">
-          <div className="relative overflow-hidden rounded-2xl border border-white/10 bg-surface/40">
-            <div ref={ref} className="relative h-[320px] sm:h-[420px] lg:h-[520px]">
-              {visible ? <VisionNetwork /> : <SceneFallback label="FUTURE NETWORK" />}
-              <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-background via-transparent to-transparent" />
-              <div className="pointer-events-none absolute bottom-6 left-6 right-6 sm:bottom-8 sm:left-8">
-                <p className="font-display text-[10px] tracking-[0.32em] text-cyan sm:text-xs">
-                  DIGITAL CORE → ENTERPRISE NETWORK
+        <div className="grid items-end gap-10 lg:grid-cols-[1.05fr_0.95fr] lg:gap-14">
+          <div>
+            <SectionLabel number="04" label="VISION" />
+            <SectionReveal>
+              <h2
+                id="vision-title"
+                className="max-w-xl font-jp text-3xl leading-tight font-medium tracking-tight text-foreground sm:text-4xl lg:text-[2.75rem]"
+              >
+                テクノロジーを、もっと身近に。
+              </h2>
+            </SectionReveal>
+            <SectionReveal delay={0.08}>
+              <div className="mt-6 max-w-lg space-y-4 font-jp text-sm leading-relaxed text-muted sm:text-base">
+                <p>
+                  テクノロジーは、一部の大企業だけのものではありません。
                 </p>
-                <p className="mt-3 max-w-md font-jp text-sm text-muted">
-                  企業のためのスマートソリューション。
+                <p>
+                  AI、Automation、System。正しく組み合わせることで、
+                  あらゆる企業が、もっと自由に、もっと速く、もっと強くなれる。
+                </p>
+                <p className="text-foreground">
+                  Seven Byteは、その未来を一緒につくります。
                 </p>
               </div>
-            </div>
+            </SectionReveal>
           </div>
-        </SectionReveal>
+
+          <SectionReveal delay={0.12} className="relative">
+            <div
+              ref={ref}
+              className="relative overflow-hidden rounded-2xl border border-white/10 bg-surface/40"
+            >
+              <div className="relative h-[300px] sm:h-[380px] lg:h-[440px]">
+                {visible ? <VisionNetwork /> : <SceneFallback label="FUTURE NETWORK" />}
+                <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-background via-transparent to-transparent" />
+                <div className="pointer-events-none absolute bottom-5 left-5 right-5 sm:bottom-7 sm:left-7">
+                  <p className="font-display text-[10px] tracking-[0.28em] text-cyan sm:text-xs">
+                    DIGITAL CORE → ENTERPRISE NETWORK
+                  </p>
+                </div>
+              </div>
+            </div>
+          </SectionReveal>
+        </div>
       </Container>
     </section>
   );

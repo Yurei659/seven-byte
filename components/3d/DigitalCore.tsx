@@ -209,13 +209,13 @@ export function DigitalCore({
     }
     if (intensity === "vision") {
       return {
-        nodeCount: reduced ? 120 : 220,
+        nodeCount: reduced ? 100 : 180,
         radius: 1.45,
         scale: 1.05,
       };
     }
     return {
-      nodeCount: reduced ? 110 : 220,
+      nodeCount: reduced ? 90 : 180,
       radius: 1.25,
       scale: 1,
     };
@@ -288,8 +288,9 @@ export function DigitalCore({
 
       {!reduced && (
         <>
-          <OrbitRing radius={1.55} speed={0.12} tilt={Math.PI / 2.4} color="#3B82F6" />
-          <OrbitRing radius={1.75} speed={-0.08} tilt={Math.PI / 3.2} color="#22D3EE" />
+          <OrbitRing radius={1.55} speed={0.1} tilt={Math.PI / 2.4} color="#3B82F6" />
+          <OrbitRing radius={1.75} speed={-0.07} tilt={Math.PI / 3.2} color="#22D3EE" />
+          <OrbitRing radius={1.35} speed={0.05} tilt={Math.PI / 5} color="#64748B" />
         </>
       )}
 

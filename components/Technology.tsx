@@ -11,7 +11,7 @@ import { useInView } from "@/lib/useInView";
 
 const TechnologyFlow = dynamic(
   () => import("@/components/3d/TechnologyFlow").then((mod) => mod.TechnologyFlow),
-  { ssr: false, loading: () => <SceneFallback label="AI → BUSINESS" /> },
+  { ssr: false, loading: () => <SceneFallback label="IDEA → GROWTH" /> },
 );
 
 export function Technology() {
@@ -23,38 +23,43 @@ export function Technology() {
       className="relative overflow-hidden py-24 sm:py-32"
       aria-labelledby="technology-title"
     >
-      <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(34,211,238,0.07),transparent_55%)]" />
+      <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(34,211,238,0.06),transparent_55%)]" />
       <Container className="relative">
         <SectionLabel number="03" label="TECHNOLOGY" />
         <SectionReveal>
           <h2
             id="technology-title"
-            className="max-w-3xl font-jp text-3xl leading-tight font-medium tracking-tight text-foreground sm:text-4xl lg:text-[2.75rem]"
+            className="max-w-3xl font-jp text-3xl leading-tight font-medium tracking-tight text-foreground sm:text-4xl lg:text-[2.6rem]"
           >
-            テクノロジーを、ビジネスの力へ。
+            アイデアを、仕組みに変える。
           </h2>
+        </SectionReveal>
+        <SectionReveal delay={0.06}>
+          <p className="mt-5 max-w-2xl font-jp text-sm leading-relaxed text-muted sm:text-base">
+            構想から成長まで。AIと自動化、システム開発を一つの流れとして設計します。
+          </p>
         </SectionReveal>
 
         <SectionReveal delay={0.1} className="mt-10">
           <div className="glass relative overflow-hidden rounded-2xl">
-            <div ref={ref} className="relative h-[280px] sm:h-[360px] lg:h-[420px]">
-              {visible ? <TechnologyFlow /> : <SceneFallback label="AI → BUSINESS" />}
+            <div ref={ref} className="relative h-[260px] sm:h-[340px] lg:h-[400px]">
+              {visible ? <TechnologyFlow /> : <SceneFallback label="IDEA → GROWTH" />}
             </div>
-            <div className="relative z-10 grid grid-cols-2 gap-3 border-t border-white/5 px-4 py-5 sm:grid-cols-5 sm:px-8">
+            <div className="relative z-10 grid grid-cols-2 gap-2 border-t border-white/5 px-3 py-5 sm:grid-cols-3 sm:gap-3 sm:px-6 lg:grid-cols-6">
               {TECH_FLOW.map((item, index) => (
                 <motion.div
                   key={item}
-                  initial={{ opacity: 0, y: 16 }}
+                  initial={{ opacity: 0, y: 14 }}
                   whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true, amount: 0.5 }}
-                  transition={{ delay: index * 0.08, duration: 0.55 }}
+                  viewport={{ once: true, amount: 0.4 }}
+                  transition={{ delay: index * 0.06, duration: 0.45 }}
                   className="text-center"
                 >
-                  <p className="font-display text-[11px] tracking-[0.24em] text-foreground sm:text-xs">
+                  <p className="font-display text-[10px] tracking-[0.2em] text-foreground sm:text-[11px]">
                     {item}
                   </p>
                   {index < TECH_FLOW.length - 1 && (
-                    <p className="mt-2 hidden font-display text-[10px] text-cyan sm:block">↓</p>
+                    <p className="mt-2 hidden font-display text-[10px] text-cyan/80 lg:block">↓</p>
                   )}
                 </motion.div>
               ))}
