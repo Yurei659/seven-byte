@@ -1,12 +1,13 @@
 "use client";
 
 import { useFrame } from "@react-three/fiber";
-import { useMemo, useRef } from "react";
+import { useMemo, useRef, type MutableRefObject } from "react";
 import * as THREE from "three";
 
 type DigitalCoreProps = {
   mouse: { x: number; y: number };
   scrollProgress?: number;
+  progressRef?: MutableRefObject<number>;
   intensity?: "hero" | "compact" | "vision";
   reduced?: boolean;
 };
@@ -190,6 +191,7 @@ function FloatingShards({ reduced }: { reduced: boolean }) {
 export function DigitalCore({
   mouse,
   scrollProgress = 0,
+  progressRef,
   intensity = "hero",
   reduced = false,
 }: DigitalCoreProps) {
@@ -222,14 +224,15 @@ export function DigitalCore({
   useFrame((state) => {
     if (!root.current) return;
     const t = state.clock.elapsedTime;
+    const progress = progressRef?.current ?? scrollProgress;
 
-    const targetX = mouse.y * 0.18 + scrollProgress * 0.2;
+    const targetX = mouse.y * 0.18 + progress * 0.2;
     const targetY = mouse.x * 0.22 + t * 0.08;
     root.current.rotation.x = THREE.MathUtils.lerp(root.current.rotation.x, targetX, 0.04);
     root.current.rotation.y = THREE.MathUtils.lerp(root.current.rotation.y, targetY, 0.035);
 
     const breathe = 1 + Math.sin(t * 0.7) * 0.015;
-    const scrollScale = 1 + scrollProgress * (intensity === "vision" ? 0.35 : 0.12);
+    const scrollScale = 1 + progress * (intensity === "vision" ? 0.35 : 0.12);
     root.current.scale.setScalar(config.scale * breathe * scrollScale);
 
     if (inner.current) {

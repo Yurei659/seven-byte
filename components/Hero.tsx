@@ -2,7 +2,7 @@
 
 import dynamic from "next/dynamic";
 import { motion, useMotionValueEvent, useScroll, useTransform } from "framer-motion";
-import { useRef, useState } from "react";
+import { useRef } from "react";
 import { Button } from "@/components/ui/Button";
 import { Container } from "@/components/ui/Container";
 import { SceneFallback } from "@/components/3d/SceneFallback";
@@ -18,7 +18,7 @@ const DigitalCoreCanvas = dynamic(
 
 export function Hero() {
   const sectionRef = useRef<HTMLElement>(null);
-  const [scrollProgress, setScrollProgress] = useState(0);
+  const scrollProgressRef = useRef(0);
 
   const { scrollYProgress } = useScroll({
     target: sectionRef,
@@ -26,7 +26,7 @@ export function Hero() {
   });
 
   useMotionValueEvent(scrollYProgress, "change", (latest) => {
-    setScrollProgress(latest);
+    scrollProgressRef.current = latest;
   });
 
   const textY = useTransform(scrollYProgress, [0, 1], [0, -60]);
@@ -92,13 +92,13 @@ export function Hero() {
 
         <motion.div
           style={{ y: coreY }}
-          className="relative mx-auto aspect-square w-full max-w-[34rem] lg:max-w-none"
+          className="relative z-0 mx-auto aspect-square w-full max-w-[34rem] lg:max-w-none"
           aria-label="Digital Core 3D visualization"
         >
-          <div className="absolute inset-[12%] rounded-full bg-[radial-gradient(circle,rgba(59,130,246,0.18),transparent_70%)] blur-2xl" />
+          <div className="pointer-events-none absolute inset-[12%] rounded-full bg-[radial-gradient(circle,rgba(59,130,246,0.18),transparent_70%)] blur-2xl" />
           <DigitalCoreCanvas
             intensity="hero"
-            scrollProgress={scrollProgress}
+            scrollProgressRef={scrollProgressRef}
             interactive
             className="absolute inset-0"
           />

@@ -1,23 +1,11 @@
 "use client";
 
-import dynamic from "next/dynamic";
 import { motion } from "framer-motion";
 import { SERVICES } from "@/lib/constants";
 import { Container } from "@/components/ui/Container";
 import { SectionLabel } from "@/components/ui/SectionLabel";
 import { SectionReveal } from "@/components/ui/SectionReveal";
-
-const ServiceOrb = dynamic(
-  () => import("@/components/3d/ServiceOrb").then((mod) => mod.ServiceOrb),
-  {
-    ssr: false,
-    loading: () => (
-      <div className="flex h-full w-full items-center justify-center">
-        <div className="h-12 w-12 rounded-full border border-cyan/20" />
-      </div>
-    ),
-  },
-);
+import { ServiceIcon } from "@/components/ui/ServiceIcon";
 
 const icons = [
   <svg key="ai" viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="1.4">
@@ -64,7 +52,7 @@ export function Services() {
                 data-cursor="interactive"
                 whileHover={{ y: -4, scale: 1.01 }}
                 transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
-                className="group relative overflow-hidden rounded-2xl border border-white/8 bg-surface/70 p-6 shadow-[0_0_0_1px_rgba(59,130,246,0.04)] backdrop-blur-sm sm:p-8"
+                className="group relative overflow-hidden rounded-2xl border border-white/10 bg-surface/70 p-6 shadow-[0_0_0_1px_rgba(59,130,246,0.04)] backdrop-blur-sm sm:p-8"
               >
                 <div className="pointer-events-none absolute -right-10 -top-10 h-40 w-40 rounded-full bg-primary/10 opacity-0 blur-3xl transition-opacity duration-500 group-hover:opacity-100" />
                 <div className="pointer-events-none absolute inset-x-0 top-0 h-px glow-line opacity-0 transition-opacity duration-500 group-hover:opacity-100" />
@@ -85,7 +73,7 @@ export function Services() {
                     </p>
                   </div>
                   <div className="h-24 w-24 shrink-0 sm:h-28 sm:w-28">
-                    <ServiceOrb index={index} />
+                    <ServiceIcon index={index} />
                   </div>
                 </div>
               </motion.article>

@@ -8,7 +8,7 @@ type ButtonProps = {
   href?: string;
   variant?: "primary" | "secondary" | "ghost";
   className?: string;
-  onClick?: () => void;
+  onClick?: (event: React.MouseEvent<HTMLElement>) => void;
   type?: "button" | "submit";
   ariaLabel?: string;
 };
@@ -18,9 +18,20 @@ const variants = {
     "bg-primary text-white shadow-[0_0_0_1px_rgba(59,130,246,0.35),0_12px_40px_rgba(59,130,246,0.22)] hover:bg-[#4b8ff7]",
   secondary:
     "bg-transparent text-foreground shadow-[inset_0_0_0_1px_rgba(148,163,184,0.28)] hover:shadow-[inset_0_0_0_1px_rgba(34,211,238,0.45)] hover:text-cyan",
-  ghost:
-    "bg-transparent text-muted hover:text-foreground",
+  ghost: "bg-transparent text-muted hover:text-foreground",
 };
+
+function handleHashNavigation(
+  href: string | undefined,
+  event: React.MouseEvent<HTMLElement>,
+  onClick?: (event: React.MouseEvent<HTMLElement>) => void,
+) {
+  onClick?.(event);
+  if (!href?.startsWith("#")) return;
+  event.preventDefault();
+  const target = document.getElementById(href.slice(1));
+  target?.scrollIntoView({ behavior: "smooth", block: "start" });
+}
 
 export function Button({
   children,
@@ -52,7 +63,7 @@ export function Button({
         href={href}
         className={classes}
         aria-label={ariaLabel}
-        onClick={onClick}
+        onClick={(event) => handleHashNavigation(href, event, onClick)}
         whileHover={{ y: -1 }}
         whileTap={{ scale: 0.985 }}
         transition={{ duration: 0.2 }}

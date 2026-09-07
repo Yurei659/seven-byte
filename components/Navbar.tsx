@@ -6,6 +6,13 @@ import { NAV_LINKS } from "@/lib/constants";
 import { Button } from "@/components/ui/Button";
 import { cn } from "@/lib/utils";
 
+function scrollToHash(href: string) {
+  const id = href.replace("#", "");
+  const el = document.getElementById(id);
+  if (!el) return;
+  el.scrollIntoView({ behavior: "smooth", block: "start" });
+}
+
 export function Navbar() {
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
@@ -24,15 +31,25 @@ export function Navbar() {
     };
   }, [open]);
 
+  const onNavClick = (href: string) => (event: React.MouseEvent<HTMLAnchorElement>) => {
+    event.preventDefault();
+    setOpen(false);
+    scrollToHash(href);
+  };
+
   return (
     <header
       className={cn(
-        "fixed inset-x-0 top-0 z-50 transition-all duration-300",
-        scrolled || open ? "bg-[#080B12]/75 backdrop-blur-xl" : "bg-transparent",
+        "fixed inset-x-0 top-0 z-[80] transition-all duration-300",
+        scrolled || open ? "bg-[#080B12]/80 backdrop-blur-xl" : "bg-transparent",
       )}
     >
       <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-5 sm:h-[4.5rem] sm:px-8 lg:px-10">
-        <a href="#home" className="font-display text-sm tracking-[0.28em] text-foreground">
+        <a
+          href="#home"
+          onClick={onNavClick("#home")}
+          className="font-display text-sm tracking-[0.28em] text-foreground"
+        >
           SEVEN BYTE
         </a>
 
@@ -41,6 +58,7 @@ export function Navbar() {
             <a
               key={link.href}
               href={link.href}
+              onClick={onNavClick(link.href)}
               className="font-display text-[11px] tracking-[0.22em] text-muted transition-colors hover:text-foreground"
             >
               {link.label}
@@ -49,14 +67,14 @@ export function Navbar() {
         </nav>
 
         <div className="hidden lg:block">
-          <Button href="#contact" variant="secondary" className="px-5 py-2 text-xs">
+          <Button href="#contact" variant="secondary" className="px-5 py-2 text-xs" onClick={() => scrollToHash("#contact")}>
             お問い合わせ
           </Button>
         </div>
 
         <button
           type="button"
-          className="relative z-50 flex h-10 w-10 items-center justify-center lg:hidden"
+          className="relative z-[90] flex h-11 w-11 items-center justify-center rounded-md border border-white/10 bg-white/5 lg:hidden"
           aria-label={open ? "メニューを閉じる" : "メニューを開く"}
           aria-expanded={open}
           onClick={() => setOpen((value) => !value)}
@@ -99,7 +117,7 @@ export function Navbar() {
                 <motion.a
                   key={link.href}
                   href={link.href}
-                  onClick={() => setOpen(false)}
+                  onClick={onNavClick(link.href)}
                   initial={{ opacity: 0, x: -8 }}
                   animate={{ opacity: 1, x: 0 }}
                   transition={{ delay: index * 0.04 }}
@@ -109,7 +127,14 @@ export function Navbar() {
                 </motion.a>
               ))}
               <div className="mt-4 px-3">
-                <Button href="#contact" className="w-full" onClick={() => setOpen(false)}>
+                <Button
+                  href="#contact"
+                  className="w-full"
+                  onClick={() => {
+                    setOpen(false);
+                    scrollToHash("#contact");
+                  }}
+                >
                   お問い合わせ
                 </Button>
               </div>

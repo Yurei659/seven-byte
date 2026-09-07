@@ -134,7 +134,11 @@ export function TechnologyFlow() {
         <Canvas
           dpr={isMobile ? [1, 1.2] : [1, 1.6]}
           camera={{ position: [0, 0, 5.2], fov: 40 }}
-          gl={{ antialias: !isMobile, alpha: true }}
+          gl={{ antialias: !isMobile, alpha: true, premultipliedAlpha: false }}
+          style={{ background: "transparent" }}
+          onCreated={({ gl }) => {
+            gl.setClearColor(0x000000, 0);
+          }}
         >
           <TechnologyFlowScene reduced={isMobile} />
           <AdaptiveDpr pixelated />

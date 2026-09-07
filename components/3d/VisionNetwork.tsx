@@ -72,7 +72,11 @@ export function VisionNetwork() {
         <Canvas
           dpr={isMobile ? [1, 1.2] : [1, 1.6]}
           camera={{ position: [0, 0, 5], fov: 42 }}
-          gl={{ antialias: !isMobile, alpha: true }}
+          gl={{ antialias: !isMobile, alpha: true, premultipliedAlpha: false }}
+          style={{ background: "transparent" }}
+          onCreated={({ gl }) => {
+            gl.setClearColor(0x000000, 0);
+          }}
         >
           <VisionScene reduced={isMobile} />
           <AdaptiveDpr pixelated />

@@ -1,16 +1,9 @@
 "use client";
 
-import dynamic from "next/dynamic";
 import { Button } from "@/components/ui/Button";
 import { Container } from "@/components/ui/Container";
 import { SectionReveal } from "@/components/ui/SectionReveal";
 import { SceneFallback } from "@/components/3d/SceneFallback";
-
-const DigitalCoreCanvas = dynamic(
-  () =>
-    import("@/components/3d/DigitalCoreCanvas").then((mod) => mod.DigitalCoreCanvas),
-  { ssr: false, loading: () => <SceneFallback /> },
-);
 
 export function Contact() {
   return (
@@ -21,8 +14,8 @@ export function Contact() {
     >
       <div className="pointer-events-none absolute inset-0">
         <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(59,130,246,0.16),transparent_55%)]" />
-        <div className="absolute inset-0 opacity-50">
-          <DigitalCoreCanvas intensity="compact" interactive={false} className="opacity-40" />
+        <div className="absolute inset-0 opacity-45">
+          <SceneFallback label="DIGITAL CORE" />
         </div>
         <div className="absolute inset-0 bg-gradient-to-b from-background via-transparent to-background" />
       </div>
