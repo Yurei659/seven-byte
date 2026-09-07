@@ -46,7 +46,7 @@ export function Vision() {
                   DIGITAL CORE → ENTERPRISE NETWORK
                 </p>
                 <p className="mt-3 max-w-md font-jp text-sm text-muted">
-                  企業のためのスマートソリューション。テクノロジー＆イノベーション。
+                  企業のためのスマートソリューション。
                 </p>
               </div>
             </div>
