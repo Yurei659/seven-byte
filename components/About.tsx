@@ -1,16 +1,9 @@
 "use client";
 
-import dynamic from "next/dynamic";
+import { motion } from "framer-motion";
 import { Container } from "@/components/ui/Container";
 import { SectionLabel } from "@/components/ui/SectionLabel";
 import { SectionReveal } from "@/components/ui/SectionReveal";
-import { SceneFallback } from "@/components/3d/SceneFallback";
-import { useInView } from "@/lib/useInView";
-
-const AboutScene = dynamic(
-  () => import("@/components/3d/AboutScene").then((mod) => mod.AboutScene),
-  { ssr: false, loading: () => <SceneFallback label="DATA → SOLUTION" /> },
-);
 
 const pillars = [
   { label: "Understand", ja: "業務を理解する" },
@@ -19,8 +12,6 @@ const pillars = [
 ] as const;
 
 export function About() {
-  const { ref, visible } = useInView<HTMLDivElement>("180px");
-
   return (
     <section
       id="about"
@@ -58,12 +49,29 @@ export function About() {
 
           <SectionReveal direction="right" className="relative">
             <div className="relative">
-              <div
-                ref={ref}
-                className="glass relative aspect-[5/4] overflow-hidden rounded-2xl sm:aspect-[4/3]"
-              >
+              <div className="glass relative aspect-[5/4] overflow-hidden rounded-2xl sm:aspect-[4/3]">
                 <div className="absolute inset-0 bg-gradient-to-br from-primary/10 via-transparent to-cyan/8" />
-                {visible ? <AboutScene /> : <SceneFallback label="DATA → SOLUTION" />}
+                <div className="absolute inset-0 grid-overlay opacity-50" />
+                <div className="absolute inset-0 flex items-center justify-center">
+                  <div className="relative h-40 w-40 sm:h-52 sm:w-52">
+                    <motion.div
+                      className="absolute inset-0 rounded-full border border-cyan/25"
+                      animate={{ rotate: 360 }}
+                      transition={{ duration: 28, ease: "linear", repeat: Infinity }}
+                    />
+                    <motion.div
+                      className="absolute inset-6 rounded-full border border-primary/30"
+                      animate={{ rotate: -360 }}
+                      transition={{ duration: 22, ease: "linear", repeat: Infinity }}
+                    />
+                    <div className="absolute inset-14 rounded-full bg-gradient-to-br from-primary/35 to-cyan/25 blur-md" />
+                    <div className="absolute inset-0 flex items-center justify-center">
+                      <span className="font-display text-[10px] tracking-[0.28em] text-muted">
+                        UNDERSTAND
+                      </span>
+                    </div>
+                  </div>
+                </div>
                 <div className="pointer-events-none absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#080B12]/85 to-transparent p-5">
                   <p className="font-display text-[10px] tracking-[0.28em] text-muted">
                     DATA → INTELLIGENCE → SOLUTION

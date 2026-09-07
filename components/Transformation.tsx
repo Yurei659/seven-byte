@@ -1,6 +1,7 @@
 "use client";
 
-import { motion } from "framer-motion";
+import { motion, useScroll, useTransform } from "framer-motion";
+import { useRef } from "react";
 import {
   TRANSFORM_AFTER,
   TRANSFORM_BEFORE,
@@ -10,9 +11,18 @@ import { Container } from "@/components/ui/Container";
 import { SectionReveal } from "@/components/ui/SectionReveal";
 
 export function Transformation() {
+  const sectionRef = useRef<HTMLElement>(null);
+  const { scrollYProgress } = useScroll({
+    target: sectionRef,
+    offset: ["start end", "end start"],
+  });
+
+  const midGlow = useTransform(scrollYProgress, [0.25, 0.5, 0.75], [0.15, 1, 0.25]);
+
   return (
     <section
       id="transformation"
+      ref={sectionRef}
       className="relative overflow-hidden py-24 sm:py-32"
       aria-labelledby="transformation-title"
     >
@@ -37,30 +47,19 @@ export function Transformation() {
         </SectionReveal>
 
         <div className="mt-14 grid gap-5 lg:grid-cols-[1fr_auto_1fr_auto_1fr] lg:items-stretch">
-          <TransformPanel
-            label="BEFORE"
-            tone="muted"
-            items={TRANSFORM_BEFORE}
-            delay={0}
-          />
-
-          <Arrow delay={0.12} />
-
-          <TransformPanel
-            label="SEVEN BYTE"
-            tone="brand"
-            items={TRANSFORM_CORE}
-            delay={0.16}
-          />
-
-          <Arrow delay={0.22} />
-
-          <TransformPanel
-            label="AFTER"
-            tone="success"
-            items={TRANSFORM_AFTER}
-            delay={0.28}
-          />
+          <TransformPanel label="BEFORE" tone="muted" items={TRANSFORM_BEFORE} delay={0} />
+          <Arrow delay={0.1} />
+          <motion.div style={{ opacity: midGlow }}>
+            <TransformPanel
+              label="SEVEN BYTE"
+              tone="brand"
+              items={TRANSFORM_CORE}
+              delay={0.14}
+              emphasize
+            />
+          </motion.div>
+          <Arrow delay={0.2} />
+          <TransformPanel label="AFTER" tone="success" items={TRANSFORM_AFTER} delay={0.24} />
         </div>
       </Container>
     </section>
@@ -89,11 +88,13 @@ function TransformPanel({
   items,
   tone,
   delay,
+  emphasize = false,
 }: {
   label: string;
   items: readonly string[];
   tone: "muted" | "brand" | "success";
   delay: number;
+  emphasize?: boolean;
 }) {
   const toneClass =
     tone === "brand"
@@ -111,15 +112,14 @@ function TransformPanel({
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, amount: 0.35 }}
       transition={{ delay, duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
-      className={`rounded-2xl border px-5 py-6 backdrop-blur-sm ${toneClass}`}
+      className={`rounded-2xl border px-5 py-6 backdrop-blur-sm ${toneClass} ${
+        emphasize ? "scale-[1.02]" : ""
+      }`}
     >
       <p className={`font-display text-[10px] tracking-[0.28em] ${labelClass}`}>{label}</p>
       <ul className="mt-5 space-y-3">
         {items.map((item) => (
-          <li
-            key={item}
-            className="flex items-center gap-3 font-jp text-sm text-foreground"
-          >
+          <li key={item} className="flex items-center gap-3 font-jp text-sm text-foreground">
             <span
               className={`h-1.5 w-1.5 rounded-full ${
                 tone === "success" ? "bg-cyan" : tone === "brand" ? "bg-primary" : "bg-muted"

@@ -1,22 +1,59 @@
 "use client";
 
-import dynamic from "next/dynamic";
-import { motion } from "framer-motion";
+import { motion, useInView } from "framer-motion";
+import { useEffect, useRef } from "react";
 import { TECH_FLOW } from "@/lib/constants";
+import { useExperience } from "@/components/experience/ExperienceProvider";
 import { Container } from "@/components/ui/Container";
 import { SectionLabel } from "@/components/ui/SectionLabel";
 import { SectionReveal } from "@/components/ui/SectionReveal";
-import { SceneFallback } from "@/components/3d/SceneFallback";
 import { SectionCTA } from "@/components/ui/SectionCTA";
-import { useInView } from "@/lib/useInView";
+import { cn } from "@/lib/utils";
 
-const TechnologyFlow = dynamic(
-  () => import("@/components/3d/TechnologyFlow").then((mod) => mod.TechnologyFlow),
-  { ssr: false, loading: () => <SceneFallback label="IDEA → GROWTH" /> },
-);
+function TechStage({
+  index,
+  label,
+  onActivate,
+}: {
+  index: number;
+  label: string;
+  onActivate: (index: number) => void;
+}) {
+  const ref = useRef<HTMLDivElement>(null);
+  const inView = useInView(ref, { amount: 0.7 });
+
+  useEffect(() => {
+    if (inView) onActivate(index);
+  }, [inView, index, onActivate]);
+
+  return (
+    <div ref={ref} className="relative flex min-h-[28vh] items-center justify-center py-8">
+      <motion.div
+        animate={{
+          scale: inView ? 1.04 : 0.96,
+          opacity: inView ? 1 : 0.35,
+        }}
+        transition={{ duration: 0.4 }}
+        className={cn(
+          "relative w-full max-w-sm rounded-2xl border px-6 py-8 text-center backdrop-blur-sm",
+          inView
+            ? "border-cyan/35 bg-cyan/5 shadow-[0_0_40px_rgba(34,211,238,0.08)]"
+            : "border-white/10 bg-surface/40",
+        )}
+      >
+        <p className="font-display text-[10px] tracking-[0.28em] text-muted">
+          {String(index + 1).padStart(2, "0")}
+        </p>
+        <p className="mt-3 font-display text-sm tracking-[0.22em] text-foreground sm:text-base">
+          {label}
+        </p>
+      </motion.div>
+    </div>
+  );
+}
 
 export function Technology() {
-  const { ref, visible } = useInView<HTMLDivElement>("180px");
+  const { techStage, setTechStage } = useExperience();
 
   return (
     <section
@@ -41,32 +78,28 @@ export function Technology() {
           </p>
         </SectionReveal>
 
-        <SectionReveal delay={0.1} className="mt-10">
-          <div className="glass relative overflow-hidden rounded-2xl">
-            <div ref={ref} className="relative h-[260px] sm:h-[340px] lg:h-[400px]">
-              {visible ? <TechnologyFlow /> : <SceneFallback label="IDEA → GROWTH" />}
-            </div>
-            <div className="relative z-10 grid grid-cols-2 gap-2 border-t border-white/5 px-3 py-5 sm:grid-cols-3 sm:gap-3 sm:px-6 lg:grid-cols-6">
-              {TECH_FLOW.map((item, index) => (
-                <motion.div
-                  key={item}
-                  initial={{ opacity: 0, y: 14 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true, amount: 0.4 }}
-                  transition={{ delay: index * 0.06, duration: 0.45 }}
-                  className="text-center"
-                >
-                  <p className="font-display text-[10px] tracking-[0.2em] text-foreground sm:text-[11px]">
-                    {item}
-                  </p>
-                  {index < TECH_FLOW.length - 1 && (
-                    <p className="mt-2 hidden font-display text-[10px] text-cyan/80 lg:block">↓</p>
-                  )}
-                </motion.div>
-              ))}
-            </div>
+        <div className="relative mt-12">
+          <div className="pointer-events-none absolute left-1/2 top-8 bottom-8 w-px -translate-x-1/2 bg-gradient-to-b from-primary/20 via-cyan/40 to-primary/20" />
+          <motion.div
+            className="pointer-events-none absolute left-1/2 top-8 w-px -translate-x-1/2 origin-top bg-gradient-to-b from-cyan to-primary"
+            animate={{
+              height: `${((techStage + 1) / TECH_FLOW.length) * 100}%`,
+            }}
+            transition={{ duration: 0.45 }}
+            style={{ maxHeight: "calc(100% - 4rem)" }}
+          />
+
+          <div className="relative z-10 space-y-2">
+            {TECH_FLOW.map((item, index) => (
+              <TechStage
+                key={item}
+                index={index}
+                label={item}
+                onActivate={setTechStage}
+              />
+            ))}
           </div>
-        </SectionReveal>
+        </div>
 
         <SectionCTA
           title="アイデアを、実行可能な仕組みへ。"

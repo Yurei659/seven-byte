@@ -4,7 +4,6 @@ import { useRef, useState } from "react";
 import { Button } from "@/components/ui/Button";
 import { Container } from "@/components/ui/Container";
 import { SectionReveal } from "@/components/ui/SectionReveal";
-import { SceneFallback } from "@/components/3d/SceneFallback";
 import { CONTACT_LIMITS } from "@/lib/contact";
 import { cn } from "@/lib/utils";
 
@@ -108,11 +107,8 @@ export function Contact() {
       aria-labelledby="contact-title"
     >
       <div className="pointer-events-none absolute inset-0">
-        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(59,130,246,0.12),transparent_55%)]" />
-        <div className="absolute inset-0 opacity-35">
-          <SceneFallback label="DIGITAL CORE" />
-        </div>
-        <div className="absolute inset-0 bg-gradient-to-b from-background via-background/70 to-background" />
+        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(59,130,246,0.1),transparent_55%)]" />
+        <div className="absolute inset-0 bg-gradient-to-b from-background via-background/80 to-background" />
       </div>
 
       <Container className="relative z-10">

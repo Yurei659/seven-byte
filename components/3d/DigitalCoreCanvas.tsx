@@ -6,6 +6,7 @@ import { Suspense, useMemo, type MutableRefObject } from "react";
 import { DigitalCore } from "@/components/3d/DigitalCore";
 import { SceneFallback } from "@/components/3d/SceneFallback";
 import { useIsMobile, useMousePosition, useReducedMotion, useWebGLSupport } from "@/lib/hooks";
+import type { CoreState } from "@/lib/experience";
 
 type DigitalCoreCanvasProps = {
   className?: string;
@@ -13,6 +14,7 @@ type DigitalCoreCanvasProps = {
   scrollProgress?: number;
   scrollProgressRef?: MutableRefObject<number>;
   interactive?: boolean;
+  coreState?: CoreState;
 };
 
 function CoreScene({
@@ -20,11 +22,13 @@ function CoreScene({
   scrollProgress,
   scrollProgressRef,
   interactive,
+  coreState,
 }: {
   intensity: "hero" | "compact" | "vision";
   scrollProgress: number;
   scrollProgressRef?: MutableRefObject<number>;
   interactive: boolean;
+  coreState: CoreState;
 }) {
   const isMobile = useIsMobile();
   const reducedMotion = useReducedMotion();
@@ -39,6 +43,7 @@ function CoreScene({
         progressRef={scrollProgressRef}
         intensity={intensity}
         reduced={isMobile || reducedMotion}
+        coreState={reducedMotion ? "CORE_IDLE" : coreState}
       />
       <AdaptiveDpr pixelated />
       <AdaptiveEvents />
@@ -53,13 +58,14 @@ export function DigitalCoreCanvas({
   scrollProgress = 0,
   scrollProgressRef,
   interactive = true,
+  coreState = "CORE_IDLE",
 }: DigitalCoreCanvasProps) {
   const webgl = useWebGLSupport();
   const isMobile = useIsMobile();
 
   const dpr = useMemo<[number, number]>(() => {
-    if (isMobile) return [1, 1.2];
-    return [1, 1.6];
+    if (isMobile) return [1, 1.15];
+    return [1, 1.55];
   }, [isMobile]);
 
   if (!webgl) {
@@ -88,6 +94,7 @@ export function DigitalCoreCanvas({
             scrollProgress={scrollProgress}
             scrollProgressRef={scrollProgressRef}
             interactive={interactive}
+            coreState={coreState}
           />
         </Canvas>
       </Suspense>

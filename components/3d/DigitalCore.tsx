@@ -1,8 +1,9 @@
 "use client";
 
 import { useFrame } from "@react-three/fiber";
-import { useMemo, useRef, type MutableRefObject } from "react";
+import { useEffect, useMemo, useRef, type MutableRefObject } from "react";
 import * as THREE from "three";
+import { CORE_STATE_CONFIG, type CoreState } from "@/lib/experience";
 
 type DigitalCoreProps = {
   mouse: { x: number; y: number };
@@ -10,6 +11,7 @@ type DigitalCoreProps = {
   progressRef?: MutableRefObject<number>;
   intensity?: "hero" | "compact" | "vision";
   reduced?: boolean;
+  coreState?: CoreState;
 };
 
 function createFibonacciSphere(count: number, radius: number) {
@@ -17,8 +19,8 @@ function createFibonacciSphere(count: number, radius: number) {
   const golden = Math.PI * (3 - Math.sqrt(5));
 
   for (let i = 0; i < count; i += 1) {
-    const y = 1 - (i / (count - 1)) * 2;
-    const radiusAtY = Math.sqrt(1 - y * y);
+    const y = 1 - (i / Math.max(count - 1, 1)) * 2;
+    const radiusAtY = Math.sqrt(Math.max(0, 1 - y * y));
     const theta = golden * i;
     positions[i * 3] = Math.cos(theta) * radiusAtY * radius;
     positions[i * 3 + 1] = y * radius;
@@ -32,26 +34,25 @@ function CoreNodes({
   count,
   radius,
   color,
+  speedRef,
 }: {
   count: number;
   radius: number;
   color: string;
+  speedRef: MutableRefObject<number>;
 }) {
   const positions = useMemo(() => createFibonacciSphere(count, radius), [count, radius]);
   const ref = useRef<THREE.Points>(null);
 
   useFrame((_, delta) => {
     if (!ref.current) return;
-    ref.current.rotation.y += delta * 0.08;
+    ref.current.rotation.y += delta * speedRef.current;
   });
 
   return (
     <points ref={ref}>
       <bufferGeometry>
-        <bufferAttribute
-          attach="attributes-position"
-          args={[positions, 3]}
-        />
+        <bufferAttribute attach="attributes-position" args={[positions, 3]} />
       </bufferGeometry>
       <pointsMaterial
         color={color}
@@ -68,9 +69,13 @@ function CoreNodes({
 function ConnectionLines({
   count,
   radius,
+  opacityRef,
+  speedRef,
 }: {
   count: number;
   radius: number;
+  opacityRef: MutableRefObject<number>;
+  speedRef: MutableRefObject<number>;
 }) {
   const geometry = useMemo(() => {
     const points = createFibonacciSphere(count, radius);
@@ -106,7 +111,9 @@ function ConnectionLines({
 
   useFrame((_, delta) => {
     if (!ref.current) return;
-    ref.current.rotation.y -= delta * 0.05;
+    ref.current.rotation.y -= delta * speedRef.current * 0.55;
+    const material = ref.current.material as THREE.LineBasicMaterial;
+    material.opacity = THREE.MathUtils.lerp(material.opacity, opacityRef.current, 0.08);
   });
 
   return (
@@ -121,17 +128,19 @@ function OrbitRing({
   speed,
   tilt,
   color,
+  speedMulRef,
 }: {
   radius: number;
   speed: number;
   tilt: number;
   color: string;
+  speedMulRef: MutableRefObject<number>;
 }) {
   const ref = useRef<THREE.Mesh>(null);
 
   useFrame((_, delta) => {
     if (!ref.current) return;
-    ref.current.rotation.z += delta * speed;
+    ref.current.rotation.z += delta * speed * speedMulRef.current;
   });
 
   return (
@@ -142,7 +151,13 @@ function OrbitRing({
   );
 }
 
-function FloatingShards({ reduced }: { reduced: boolean }) {
+function FloatingShards({
+  reduced,
+  orbitRef,
+}: {
+  reduced: boolean;
+  orbitRef: MutableRefObject<number>;
+}) {
   const group = useRef<THREE.Group>(null);
   const shards = useMemo(() => {
     const count = reduced ? 6 : 10;
@@ -159,12 +174,15 @@ function FloatingShards({ reduced }: { reduced: boolean }) {
 
   useFrame((state) => {
     if (!group.current) return;
-    group.current.rotation.y = state.clock.elapsedTime * 0.12;
+    const orbit = orbitRef.current;
+    group.current.rotation.y = state.clock.elapsedTime * 0.12 * orbit;
+    group.current.scale.setScalar(THREE.MathUtils.lerp(group.current.scale.x, orbit, 0.06));
     group.current.children.forEach((child, i) => {
       child.position.y =
-        shards[i].position[1] + Math.sin(state.clock.elapsedTime * shards[i].speed + i) * 0.08;
-      child.rotation.x += 0.004;
-      child.rotation.y += 0.006;
+        shards[i].position[1] +
+        Math.sin(state.clock.elapsedTime * shards[i].speed * orbit + i) * 0.08;
+      child.rotation.x += 0.004 * orbit;
+      child.rotation.y += 0.006 * orbit;
     });
   });
 
@@ -194,28 +212,41 @@ export function DigitalCore({
   progressRef,
   intensity = "hero",
   reduced = false,
+  coreState = "CORE_IDLE",
 }: DigitalCoreProps) {
   const root = useRef<THREE.Group>(null);
   const inner = useRef<THREE.Mesh>(null);
+  const nucleus = useRef<THREE.Mesh>(null);
   const glow = useRef<THREE.Mesh>(null);
+  const shell = useRef<THREE.Mesh>(null);
+
+  const particleSpeedRef = useRef(0.08);
+  const lineOpacityRef = useRef(0.22);
+  const ringSpeedRef = useRef(1);
+  const orbitRef = useRef(1);
+  const coreStateRef = useRef(coreState);
+
+  useEffect(() => {
+    coreStateRef.current = coreState;
+  }, [coreState]);
 
   const config = useMemo(() => {
     if (intensity === "compact") {
       return {
-        nodeCount: reduced ? 80 : 140,
+        nodeCount: reduced ? 70 : 120,
         radius: 1.05,
         scale: 0.72,
       };
     }
     if (intensity === "vision") {
       return {
-        nodeCount: reduced ? 100 : 180,
+        nodeCount: reduced ? 90 : 170,
         radius: 1.45,
         scale: 1.05,
       };
     }
     return {
-      nodeCount: reduced ? 90 : 180,
+      nodeCount: reduced ? 80 : 160,
       radius: 1.25,
       scale: 1,
     };
@@ -225,24 +256,61 @@ export function DigitalCore({
     if (!root.current) return;
     const t = state.clock.elapsedTime;
     const progress = progressRef?.current ?? scrollProgress;
+    const visual = CORE_STATE_CONFIG[coreStateRef.current];
+    const calmFactor = reduced ? 0.55 : 1 - visual.calm * 0.65;
 
-    const targetX = mouse.y * 0.18 + progress * 0.2;
-    const targetY = mouse.x * 0.22 + t * 0.08;
+    particleSpeedRef.current = THREE.MathUtils.lerp(
+      particleSpeedRef.current,
+      visual.particleSpeed * calmFactor,
+      0.06,
+    );
+    lineOpacityRef.current = THREE.MathUtils.lerp(
+      lineOpacityRef.current,
+      visual.lineOpacity,
+      0.06,
+    );
+    ringSpeedRef.current = THREE.MathUtils.lerp(
+      ringSpeedRef.current,
+      visual.ringSpeed * calmFactor,
+      0.06,
+    );
+    orbitRef.current = THREE.MathUtils.lerp(orbitRef.current, visual.shardOrbit, 0.05);
+
+    const targetX = mouse.y * 0.16 + progress * 0.16;
+    const targetY = mouse.x * 0.2 + t * visual.rotationSpeed * calmFactor;
     root.current.rotation.x = THREE.MathUtils.lerp(root.current.rotation.x, targetX, 0.04);
     root.current.rotation.y = THREE.MathUtils.lerp(root.current.rotation.y, targetY, 0.035);
 
-    const breathe = 1 + Math.sin(t * 0.7) * 0.015;
-    const scrollScale = 1 + progress * (intensity === "vision" ? 0.35 : 0.12);
-    root.current.scale.setScalar(config.scale * breathe * scrollScale);
+    const breathe = 1 + Math.sin(t * (0.55 + visual.particleSpeed)) * (0.012 + visual.glowIntensity * 0.02);
+    const scrollScale = 1 + progress * (intensity === "vision" || coreStateRef.current === "CORE_GROWTH" ? 0.28 : 0.1);
+    const targetScale = config.scale * visual.scale * breathe * scrollScale;
+    const current = root.current.scale.x;
+    root.current.scale.setScalar(THREE.MathUtils.lerp(current, targetScale, 0.06));
+
+    if (shell.current) {
+      const expand = visual.expand;
+      shell.current.scale.setScalar(THREE.MathUtils.lerp(shell.current.scale.x, expand, 0.05));
+    }
 
     if (inner.current) {
-      inner.current.rotation.y -= 0.004;
-      inner.current.rotation.x += 0.002;
+      inner.current.rotation.y -= 0.0035 * visual.rotationSpeed * 10 * calmFactor;
+      inner.current.rotation.x += 0.0018 * calmFactor;
+      const mat = inner.current.material as THREE.MeshStandardMaterial;
+      mat.emissiveIntensity = THREE.MathUtils.lerp(mat.emissiveIntensity, 1.05 * visual.emissive, 0.06);
+    }
+
+    if (nucleus.current) {
+      const mat = nucleus.current.material as THREE.MeshStandardMaterial;
+      mat.emissiveIntensity = THREE.MathUtils.lerp(mat.emissiveIntensity, 1.5 * visual.emissive, 0.06);
     }
 
     if (glow.current) {
-      const pulse = 0.55 + Math.sin(t * 1.4) * 0.12;
-      (glow.current.material as THREE.MeshBasicMaterial).opacity = pulse * 0.28;
+      const pulse = visual.glowIntensity + Math.sin(t * 1.25) * 0.08;
+      (glow.current.material as THREE.MeshBasicMaterial).opacity = THREE.MathUtils.lerp(
+        (glow.current.material as THREE.MeshBasicMaterial).opacity,
+        pulse,
+        0.08,
+      );
     }
   });
 
@@ -260,7 +328,7 @@ export function DigitalCore({
         />
       </mesh>
 
-      <mesh>
+      <mesh ref={nucleus}>
         <icosahedronGeometry args={[0.28, 0]} />
         <meshStandardMaterial
           color="#22D3EE"
@@ -278,23 +346,51 @@ export function DigitalCore({
         <meshBasicMaterial color="#3B82F6" transparent opacity={0.22} depthWrite={false} />
       </mesh>
 
-      <mesh>
+      <mesh ref={shell}>
         <icosahedronGeometry args={[config.radius, 1]} />
         <meshBasicMaterial color="#94A3B8" wireframe transparent opacity={0.12} />
       </mesh>
 
-      <CoreNodes count={config.nodeCount} radius={config.radius} color="#22D3EE" />
-      <ConnectionLines count={Math.floor(config.nodeCount * 0.55)} radius={config.radius * 0.92} />
+      <CoreNodes
+        count={config.nodeCount}
+        radius={config.radius}
+        color="#22D3EE"
+        speedRef={particleSpeedRef}
+      />
+      <ConnectionLines
+        count={Math.floor(config.nodeCount * 0.55)}
+        radius={config.radius * 0.92}
+        opacityRef={lineOpacityRef}
+        speedRef={particleSpeedRef}
+      />
 
       {!reduced && (
         <>
-          <OrbitRing radius={1.55} speed={0.1} tilt={Math.PI / 2.4} color="#3B82F6" />
-          <OrbitRing radius={1.75} speed={-0.07} tilt={Math.PI / 3.2} color="#22D3EE" />
-          <OrbitRing radius={1.35} speed={0.05} tilt={Math.PI / 5} color="#64748B" />
+          <OrbitRing
+            radius={1.55}
+            speed={0.1}
+            tilt={Math.PI / 2.4}
+            color="#3B82F6"
+            speedMulRef={ringSpeedRef}
+          />
+          <OrbitRing
+            radius={1.75}
+            speed={-0.07}
+            tilt={Math.PI / 3.2}
+            color="#22D3EE"
+            speedMulRef={ringSpeedRef}
+          />
+          <OrbitRing
+            radius={1.35}
+            speed={0.05}
+            tilt={Math.PI / 5}
+            color="#64748B"
+            speedMulRef={ringSpeedRef}
+          />
         </>
       )}
 
-      <FloatingShards reduced={reduced} />
+      <FloatingShards reduced={reduced} orbitRef={orbitRef} />
 
       <pointLight position={[2.2, 1.4, 2]} intensity={1.1} color="#3B82F6" distance={8} />
       <pointLight position={[-2, -1.2, -1.5]} intensity={0.75} color="#22D3EE" distance={8} />
