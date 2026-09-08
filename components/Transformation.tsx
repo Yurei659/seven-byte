@@ -2,12 +2,9 @@
 
 import { motion, useScroll, useTransform } from "framer-motion";
 import { useRef } from "react";
-import {
-  TRANSFORM_AFTER,
-  TRANSFORM_BEFORE,
-  TRANSFORM_CORE,
-} from "@/lib/constants";
+import { TRANSFORMATION_COLUMNS } from "@/lib/constants";
 import { Container } from "@/components/ui/Container";
+import { SectionLabel } from "@/components/ui/SectionLabel";
 import { SectionReveal } from "@/components/ui/SectionReveal";
 
 export function Transformation() {
@@ -32,34 +29,45 @@ export function Transformation() {
       </div>
 
       <Container className="relative">
+        <SectionLabel number="04" label="TRANSFORMATION" />
         <SectionReveal>
           <h2
             id="transformation-title"
             className="max-w-3xl font-jp text-3xl leading-tight font-medium tracking-tight text-foreground sm:text-4xl lg:text-[2.6rem]"
           >
-            ビジネスを、もっとスマートに。
+            BUSINESS TRANSFORMATION
           </h2>
         </SectionReveal>
         <SectionReveal delay={0.06}>
           <p className="mt-5 max-w-2xl font-jp text-sm leading-relaxed text-muted sm:text-base">
-            テクノロジーは、単なるツールではありません。ビジネスそのものを変える力です。
+            複雑な業務を整理し、データと仕組みをつなぎ、成長できる運用へ変えていきます。
           </p>
         </SectionReveal>
 
         <div className="mt-14 grid gap-5 lg:grid-cols-[1fr_auto_1fr_auto_1fr] lg:items-stretch">
-          <TransformPanel label="BEFORE" tone="muted" items={TRANSFORM_BEFORE} delay={0} />
+          <TransformPanel
+            label="BEFORE"
+            tone="muted"
+            items={TRANSFORMATION_COLUMNS.before}
+            delay={0}
+          />
           <Arrow delay={0.1} />
           <motion.div style={{ opacity: midGlow }}>
             <TransformPanel
               label="SEVEN BYTE"
               tone="brand"
-              items={TRANSFORM_CORE}
+              items={TRANSFORMATION_COLUMNS.core}
               delay={0.14}
               emphasize
             />
           </motion.div>
           <Arrow delay={0.2} />
-          <TransformPanel label="AFTER" tone="success" items={TRANSFORM_AFTER} delay={0.24} />
+          <TransformPanel
+            label="AFTER"
+            tone="success"
+            items={TRANSFORMATION_COLUMNS.after}
+            delay={0.24}
+          />
         </div>
       </Container>
     </section>

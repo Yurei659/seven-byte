@@ -31,8 +31,10 @@ const SECTION_IDS: ExperienceSection[] = [
   "home",
   "about",
   "services",
-  "technology",
+  "problems",
   "transformation",
+  "clients",
+  "technology",
   "vision",
   "contact",
 ];

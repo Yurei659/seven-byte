@@ -5,16 +5,11 @@ import { useEffect, useRef } from "react";
 import { SERVICES } from "@/lib/constants";
 import { useExperience } from "@/components/experience/ExperienceProvider";
 import { Container } from "@/components/ui/Container";
+import { Button } from "@/components/ui/Button";
 import { SectionLabel } from "@/components/ui/SectionLabel";
 import { SectionCTA } from "@/components/ui/SectionCTA";
 import { ServiceIcon } from "@/components/ui/ServiceIcon";
 import { cn } from "@/lib/utils";
-
-const serviceCopy = [
-  "AIを活用して、\n企業の業務・意思決定・顧客対応をスマートに。",
-  "繰り返し作業を自動化し、\n時間とコストを削減。",
-  "企業ごとの課題に合わせた、\n柔軟で拡張性の高いシステムを開発。",
-] as const;
 
 function ServiceSlide({
   index,
@@ -35,16 +30,18 @@ function ServiceSlide({
   return (
     <article
       ref={ref}
-      className="flex min-h-[85vh] items-center py-16 lg:min-h-[100vh]"
+      className="flex min-h-[70svh] items-center py-12 sm:min-h-[78vh] sm:py-16 lg:min-h-[95vh]"
       aria-labelledby={`service-title-${service.id}`}
     >
       <motion.div
+        data-cursor="interactive"
+        onMouseEnter={() => onActivate(index)}
         initial={reducedMotion ? false : { opacity: 0, y: 28 }}
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: false, amount: 0.45 }}
         transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
         className={cn(
-          "w-full max-w-xl rounded-2xl border border-white/10 bg-surface/50 p-6 backdrop-blur-sm sm:p-8",
+          "w-full max-w-xl rounded-2xl border border-white/10 bg-surface/50 p-6 backdrop-blur-sm transition-[border-color,box-shadow,transform] duration-300 hover:-translate-y-1 hover:border-cyan/25 hover:shadow-[0_18px_60px_rgba(0,0,0,0.2)] sm:p-8",
           inView ? "opacity-100" : "opacity-45",
         )}
       >
@@ -60,9 +57,28 @@ function ServiceSlide({
         >
           {service.title}
         </h3>
-        <p className="mt-5 whitespace-pre-line font-jp text-sm leading-relaxed text-muted sm:text-base">
-          {serviceCopy[index]}
+        <p className="mt-5 font-jp text-sm leading-relaxed text-muted sm:text-base">
+          {service.description}
         </p>
+        <dl className="mt-7 grid gap-4 border-t border-white/8 pt-6 sm:grid-cols-3">
+          <div>
+            <dt className="font-display text-[9px] tracking-[0.2em] text-muted/60">PROBLEM</dt>
+            <dd className="mt-2 font-jp text-xs leading-relaxed text-muted">{service.problem}</dd>
+          </div>
+          <div>
+            <dt className="font-display text-[9px] tracking-[0.2em] text-primary">SOLUTION</dt>
+            <dd className="mt-2 font-jp text-xs leading-relaxed text-muted">{service.solution}</dd>
+          </div>
+          <div>
+            <dt className="font-display text-[9px] tracking-[0.2em] text-cyan">RESULT</dt>
+            <dd className="mt-2 font-jp text-xs leading-relaxed text-foreground">{service.result}</dd>
+          </div>
+        </dl>
+        <div className="mt-7">
+          <Button href="#contact" variant="ghost" className="px-0 py-2 text-xs">
+            詳しく見る&nbsp; →
+          </Button>
+        </div>
         <p className="mt-8 font-display text-[10px] tracking-[0.24em] text-muted/70">
           {String(index + 1).padStart(2, "0")} / 03 · SYSTEM LAYER
         </p>
@@ -100,7 +116,7 @@ export function Services() {
             企業のためのスマートソリューション
           </h2>
           <p className="mt-5 max-w-2xl font-jp text-sm leading-relaxed text-muted sm:text-base">
-            スクロールしながら、Seven Byteの3つの中核機能がシステムとして立ち上がります。
+            課題を理解し、最適な仕組みを設計し、成果につながるシステムへ。
           </p>
         </div>
 

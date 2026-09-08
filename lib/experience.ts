@@ -9,18 +9,22 @@ export type ExperienceSection =
   | "home"
   | "about"
   | "services"
+  | "problems"
   | "technology"
   | "transformation"
+  | "clients"
   | "vision"
   | "contact";
 
 export const EXPERIENCE_STEPS = [
   { id: "about", label: "ABOUT", number: "01" },
   { id: "services", label: "SERVICES", number: "02" },
-  { id: "technology", label: "TECHNOLOGY", number: "03" },
+  { id: "problems", label: "CHALLENGES", number: "03" },
   { id: "transformation", label: "TRANSFORM", number: "04" },
-  { id: "vision", label: "VISION", number: "05" },
-  { id: "contact", label: "CONTACT", number: "06" },
+  { id: "clients", label: "CLIENTS", number: "05" },
+  { id: "technology", label: "TECHNOLOGY", number: "06" },
+  { id: "vision", label: "VISION", number: "07" },
+  { id: "contact", label: "CONTACT", number: "08" },
 ] as const;
 
 export type CoreVisualConfig = {
@@ -115,10 +119,14 @@ export function coreStateFromSection(
       return "CORE_IDLE";
     case "services":
       return coreStateFromService(serviceIndex);
+    case "problems":
+      return "CORE_AI";
     case "technology":
       return "CORE_SYSTEM";
     case "transformation":
       return "CORE_SYSTEM";
+    case "clients":
+      return "CORE_GROWTH";
     case "vision":
       return "CORE_GROWTH";
     case "contact":

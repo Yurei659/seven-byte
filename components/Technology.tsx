@@ -63,7 +63,7 @@ export function Technology() {
     >
       <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(34,211,238,0.06),transparent_55%)]" />
       <Container className="relative">
-        <SectionLabel number="03" label="TECHNOLOGY" />
+        <SectionLabel number="06" label="TECHNOLOGY" />
         <SectionReveal>
           <h2
             id="technology-title"

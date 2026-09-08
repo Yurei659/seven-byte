@@ -1,7 +1,7 @@
 "use client";
 
 import { AnimatePresence, motion } from "framer-motion";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { NAV_LINKS } from "@/lib/constants";
 import { Button } from "@/components/ui/Button";
 import { cn } from "@/lib/utils";
@@ -17,6 +17,9 @@ export function Navbar() {
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
   const [active, setActive] = useState("#home");
+  const menuButtonRef = useRef<HTMLButtonElement>(null);
+  const firstMobileLinkRef = useRef<HTMLAnchorElement>(null);
+  const mobileNavRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 20);
@@ -49,9 +52,50 @@ export function Navbar() {
 
   useEffect(() => {
     document.body.style.overflow = open ? "hidden" : "";
+    if (open) {
+      const frame = window.requestAnimationFrame(() => firstMobileLinkRef.current?.focus());
+      return () => {
+        window.cancelAnimationFrame(frame);
+        document.body.style.overflow = "";
+      };
+    }
     return () => {
       document.body.style.overflow = "";
     };
+  }, [open]);
+
+  useEffect(() => {
+    if (!open) return;
+
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        setOpen(false);
+        menuButtonRef.current?.focus();
+        return;
+      }
+
+      if (event.key === "Tab" && mobileNavRef.current) {
+        const focusable = Array.from(
+          mobileNavRef.current.querySelectorAll<HTMLElement>(
+            'a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])',
+          ),
+        );
+        const first = focusable[0];
+        const last = focusable[focusable.length - 1];
+        if (!first || !last) return;
+
+        if (event.shiftKey && document.activeElement === first) {
+          event.preventDefault();
+          last.focus();
+        } else if (!event.shiftKey && document.activeElement === last) {
+          event.preventDefault();
+          first.focus();
+        }
+      }
+    };
+
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
   }, [open]);
 
   const onNavClick = (href: string) => (event: React.MouseEvent<HTMLAnchorElement>) => {
@@ -110,6 +154,7 @@ export function Navbar() {
         </div>
 
         <button
+          ref={menuButtonRef}
           type="button"
           className="relative z-[90] flex h-11 w-11 items-center justify-center rounded-md border border-white/10 bg-white/5 transition-colors hover:border-cyan/30 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyan lg:hidden"
           aria-label={open ? "メニューを閉じる" : "メニューを開く"}
@@ -144,6 +189,7 @@ export function Navbar() {
       <AnimatePresence>
         {open && (
           <motion.div
+            ref={mobileNavRef}
             id="mobile-nav"
             initial={{ opacity: 0, y: -8 }}
             animate={{ opacity: 1, y: 0 }}
@@ -154,6 +200,7 @@ export function Navbar() {
             <nav className="mx-auto flex max-w-7xl flex-col gap-1 px-5 py-6" aria-label="モバイルナビゲーション">
               {NAV_LINKS.map((link, index) => (
                 <motion.a
+                  ref={index === 0 ? firstMobileLinkRef : undefined}
                   key={link.href}
                   href={link.href}
                   onClick={onNavClick(link.href)}

@@ -2,7 +2,6 @@
 
 import { motion, useReducedMotion, useScroll, useTransform } from "framer-motion";
 import { useRef } from "react";
-import { SITE } from "@/lib/constants";
 import { Button } from "@/components/ui/Button";
 import { Container } from "@/components/ui/Container";
 
@@ -48,7 +47,7 @@ export function Hero() {
             transition={{ duration: 0.65, delay: 0.08 }}
             className="mb-5 font-display text-[11px] tracking-[0.28em] text-cyan sm:text-xs"
           >
-            SEVEN BYTE — TECHNOLOGY & INNOVATION
+            AI・業務自動化・システム開発
           </motion.p>
 
           <motion.h1
@@ -57,7 +56,9 @@ export function Hero() {
             transition={{ duration: 0.75, delay: 0.16 }}
             className="font-jp text-[1.95rem] leading-[1.3] font-medium tracking-tight text-foreground sm:text-4xl md:text-5xl lg:text-[3.2rem]"
           >
-            ビジネスを変革するテクノロジー。
+            ビジネスを、
+            <br />
+            次のステージへ。
           </motion.h1>
 
           <motion.p
@@ -66,9 +67,7 @@ export function Hero() {
             transition={{ duration: 0.7, delay: 0.28 }}
             className="mt-6 max-w-md font-jp text-sm leading-relaxed text-muted sm:text-base"
           >
-            AI・業務自動化・システム開発で、
-            <br className="hidden sm:block" />
-            企業の未来を、もっとスマートに。
+            <span className="font-display text-cyan">AI × 自動化 × システム開発</span>
           </motion.p>
 
           <motion.p
@@ -77,7 +76,9 @@ export function Hero() {
             transition={{ duration: 0.65, delay: 0.36 }}
             className="mt-5 font-jp text-xs tracking-wide text-muted/80 sm:text-sm"
           >
-            {SITE.coreMessage}
+            企業の業務をAIとテクノロジーで再設計し、
+            <br className="hidden sm:block" />
+            生産性・効率・成長を加速させる。
           </motion.p>
 
           <motion.div
@@ -86,9 +87,9 @@ export function Hero() {
             transition={{ duration: 0.65, delay: 0.42 }}
             className="mt-9 flex flex-wrap items-center gap-3"
           >
-            <Button href="#services">サービスを見る</Button>
-            <Button href="#about" variant="secondary">
-              Seven Byteについて
+            <Button href="#contact">相談する&nbsp; →</Button>
+            <Button href="#services" variant="secondary">
+              サービスを見る&nbsp; →
             </Button>
           </motion.div>
         </motion.div>

@@ -58,7 +58,7 @@ export function Button({
 
   const content = (
     <>
-      <span className="relative z-10 inline-flex items-center gap-2">
+      <span className="relative z-10 inline-flex items-center gap-2 transition-transform duration-300 group-hover:translate-x-0.5">
         {loading && (
           <span
             className="h-3.5 w-3.5 animate-spin rounded-full border border-white/30 border-t-white"

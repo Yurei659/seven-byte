@@ -3,6 +3,7 @@
 import { useRef, useState } from "react";
 import { Button } from "@/components/ui/Button";
 import { Container } from "@/components/ui/Container";
+import { SectionLabel } from "@/components/ui/SectionLabel";
 import { SectionReveal } from "@/components/ui/SectionReveal";
 import { CONTACT_LIMITS } from "@/lib/contact";
 import { cn } from "@/lib/utils";
@@ -113,6 +114,7 @@ export function Contact() {
 
       <Container className="relative z-10">
         <div className="mx-auto max-w-3xl text-center">
+          <SectionLabel number="08" label="CONTACT" className="justify-center" />
           <SectionReveal>
             <h2
               id="contact-title"
@@ -134,7 +136,7 @@ export function Contact() {
           <form
             onSubmit={onSubmit}
             noValidate
-            className="glass rounded-2xl p-5 sm:p-8"
+            className="glass rounded-2xl p-5 transition-[border-color,box-shadow] duration-300 focus-within:border-cyan/25 focus-within:shadow-[0_0_40px_rgba(34,211,238,0.05)] sm:p-8"
             aria-describedby="contact-status"
           >
             <div className="grid gap-5 sm:grid-cols-2">

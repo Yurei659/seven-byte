@@ -17,13 +17,15 @@ export function Vision() {
       <Container className="relative">
         <div className="grid max-w-3xl items-end gap-10 lg:max-w-none lg:grid-cols-[1.1fr_0.9fr] lg:gap-14">
           <div>
-            <SectionLabel number="04" label="VISION" />
+            <SectionLabel number="07" label="VISION" />
             <SectionReveal>
               <h2
                 id="vision-title"
                 className="max-w-xl font-jp text-3xl leading-tight font-medium tracking-tight text-foreground sm:text-4xl lg:text-[2.75rem]"
               >
-                テクノロジーを、もっと身近に。
+                テクノロジーは、
+                <br />
+                企業の可能性を広げる。
               </h2>
             </SectionReveal>
             <SectionReveal delay={0.08}>
@@ -34,7 +36,7 @@ export function Vision() {
                   あらゆる企業が、もっと自由に、もっと速く、もっと強くなれる。
                 </p>
                 <p className="text-foreground">
-                  Seven Byteは、その未来を一緒につくります。
+                  Seven Byteは、未来の成長につながる仕組みを一緒につくります。
                 </p>
               </div>
             </SectionReveal>

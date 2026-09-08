@@ -2,13 +2,16 @@
 
 import { About } from "@/components/About";
 import { Contact } from "@/components/Contact";
+import { ClientLogos } from "@/components/ClientLogos";
 import { ExperienceProgress } from "@/components/experience/ExperienceProgress";
 import { ExperienceProvider } from "@/components/experience/ExperienceProvider";
 import { PersistentCore } from "@/components/experience/PersistentCore";
 import { CustomCursor } from "@/components/ui/CustomCursor";
 import { Footer } from "@/components/Footer";
+import { FinalCTA } from "@/components/FinalCTA";
 import { Hero } from "@/components/Hero";
 import { Navbar } from "@/components/Navbar";
+import { Problems } from "@/components/Problems";
 import { ScrollProgress } from "@/components/ui/ScrollProgress";
 import { Services } from "@/components/Services";
 import { Technology } from "@/components/Technology";
@@ -33,9 +36,12 @@ export default function HomePage() {
         <Hero />
         <About />
         <Services />
-        <Technology />
+        <Problems />
         <Transformation />
+        <ClientLogos />
+        <Technology />
         <Vision />
+        <FinalCTA />
         <Contact />
       </main>
       <Footer />

@@ -15,6 +15,7 @@ export const NAV_LINKS = [
   { href: "#about", label: "About" },
   { href: "#services", label: "Services" },
   { href: "#technology", label: "Technology" },
+  { href: "#clients", label: "Clients" },
   { href: "#vision", label: "Vision" },
   { href: "#contact", label: "Contact" },
 ] as const;
@@ -22,22 +23,66 @@ export const NAV_LINKS = [
 export const SERVICES = [
   {
     id: "01",
-    title: "AI・人工知能",
-    description:
-      "AIを活用して、企業の業務・意思決定・顧客対応をスマートに。",
+    title: "AI SOLUTIONS",
+    description: "AIを活用して、業務の意思決定と生産性を向上。",
+    problem: "意思決定に必要な情報整理や分析に時間がかかる",
+    solution: "業務に適したAI活用の仕組みを設計",
+    result: "判断の迅速化と生産性の向上",
+    state: "CORE_AI",
   },
   {
     id: "02",
-    title: "業務自動化",
+    title: "BUSINESS AUTOMATION",
     description: "繰り返し作業を自動化し、時間とコストを削減。",
+    problem: "定型業務が担当者の時間を圧迫している",
+    solution: "業務フローを整理し、自動処理へ接続",
+    result: "工数と運用コストの削減",
+    state: "CORE_AUTOMATION",
   },
   {
     id: "03",
-    title: "システム開発",
-    description:
-      "企業ごとの課題に合わせた、柔軟で拡張性の高いシステムを開発。",
+    title: "SYSTEM DEVELOPMENT",
+    description: "企業の業務に合わせたWebシステムを設計・開発。",
+    problem: "既存ツールでは業務に合わず、情報が分散している",
+    solution: "業務に合わせた柔軟なシステムを設計・開発",
+    result: "つながる業務基盤と継続的な改善",
+    state: "CORE_SYSTEM",
   },
 ] as const;
+
+export const BUSINESS_PROBLEMS = [
+  "手作業が多い",
+  "業務が非効率",
+  "データが分散している",
+  "システムが古い",
+  "AIを導入したいが方法が分からない",
+] as const;
+
+export const TRANSFORMATION_COLUMNS = {
+  before: ["Excel", "Manual Work", "Multiple Tools", "Human Errors", "Lost Time"],
+  core: ["AI", "Automation", "Systems", "Integration", "Data"],
+  after: [
+    "Efficiency",
+    "Automation",
+    "Better Decisions",
+    "Connected Operations",
+    "Growth",
+  ],
+} as const;
+
+export type Client = {
+  name: string;
+  logo?: string;
+  industry?: string;
+  service?: string;
+  description?: string;
+};
+
+/**
+ * Add verified client data here when it becomes available.
+ * The public UI intentionally does not render fabricated client names.
+ */
+export const CLIENTS: readonly Client[] = [];
 
 export const TECH_FLOW = [
   "IDEA",
@@ -46,22 +91,6 @@ export const TECH_FLOW = [
   "AUTOMATION",
   "SYSTEM",
   "GROWTH",
-] as const;
-
-export const TRANSFORM_BEFORE = [
-  "Manual",
-  "時間がかかる",
-  "ミスが発生する",
-  "情報が分散",
-] as const;
-
-export const TRANSFORM_CORE = ["AI", "Automation", "System"] as const;
-
-export const TRANSFORM_AFTER = [
-  "効率化",
-  "自動化",
-  "可視化",
-  "成長",
 ] as const;
 
 export const COLORS = {
