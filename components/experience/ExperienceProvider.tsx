@@ -76,8 +76,8 @@ export function ExperienceProvider({ children }: { children: ReactNode }) {
   }, []);
 
   const coreState = useMemo(
-    () => coreStateFromSection(section, serviceIndex),
-    [section, serviceIndex],
+    () => coreStateFromSection(section, serviceIndex, techStage),
+    [section, serviceIndex, techStage],
   );
 
   const value = useMemo(

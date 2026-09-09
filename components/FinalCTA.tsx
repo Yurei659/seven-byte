@@ -9,38 +9,65 @@ export function FinalCTA() {
   const reducedMotion = useReducedMotion();
 
   return (
-    <section className="relative overflow-hidden py-24 sm:py-32" aria-labelledby="final-cta-title">
-      <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(59,130,246,0.16),transparent_58%)]" />
-      <div className="pointer-events-none absolute inset-0 grid-overlay opacity-30" />
-      <Container className="relative">
+    <section
+      className="relative overflow-hidden py-28 sm:py-36"
+      aria-labelledby="final-cta-title"
+    >
+      <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(59,130,246,0.18),transparent_58%)]" />
+      <div className="pointer-events-none absolute inset-0 grid-overlay opacity-25" />
+
+      <Container className="relative text-center">
         <SectionReveal>
-          <div className="relative overflow-hidden rounded-3xl border border-white/10 bg-surface/55 px-5 py-14 text-center backdrop-blur-md sm:px-10 sm:py-20">
+          <div className="relative mx-auto max-w-3xl">
             <motion.div
               aria-hidden
-              className="absolute left-1/2 top-1/2 h-64 w-64 -translate-x-1/2 -translate-y-1/2 rounded-full border border-cyan/10"
-              animate={reducedMotion ? undefined : { scale: [0.92, 1.08, 0.92], opacity: [0.3, 0.55, 0.3] }}
-              transition={reducedMotion ? undefined : { duration: 7, repeat: Infinity, ease: "easeInOut" }}
+              className="absolute left-1/2 top-1/2 h-72 w-72 -translate-x-1/2 -translate-y-1/2 rounded-full border border-primary/15"
+              animate={
+                reducedMotion
+                  ? undefined
+                  : { scale: [0.94, 1.06, 0.94], opacity: [0.25, 0.45, 0.25] }
+              }
+              transition={
+                reducedMotion
+                  ? undefined
+                  : { duration: 8, repeat: Infinity, ease: "easeInOut" }
+              }
             />
-            <p className="relative font-display text-[10px] tracking-[0.3em] text-cyan">
+
+            <p className="relative font-display text-[10px] tracking-[0.32em] text-cyan">
               NEXT STAGE
             </p>
+
             <h2
               id="final-cta-title"
-              className="relative mx-auto mt-5 max-w-3xl font-jp text-3xl leading-tight font-medium tracking-tight text-foreground sm:text-4xl lg:text-5xl"
+              className="relative mx-auto mt-6 font-jp text-3xl leading-tight font-medium tracking-tight text-foreground sm:text-4xl lg:text-5xl"
             >
               あなたのビジネスを、
               <br />
               次のステージへ。
             </h2>
-            <p className="relative mx-auto mt-6 max-w-lg font-jp text-sm leading-relaxed text-muted sm:text-base">
+
+            <p className="relative mx-auto mt-7 max-w-lg font-jp text-sm leading-relaxed text-muted sm:text-base">
               AI・自動化・システム開発について、
               <br />
               まずはお気軽にご相談ください。
             </p>
-            <div className="relative mt-9">
-              <Button href="#contact" className="min-h-12 px-8">
-                無料で相談する&nbsp; →
+
+            <div className="relative mt-10">
+              <Button href="#contact" variant="strong" arrow className="min-h-12 px-10 text-base">
+                無料で相談する
               </Button>
+            </div>
+
+            <div
+              className="relative mx-auto mt-14 flex items-center justify-center gap-4"
+              aria-hidden
+            >
+              <span className="h-px w-10 bg-primary/35" />
+              <span className="font-display text-[9px] tracking-[0.28em] text-muted/50">
+                AI → AUTOMATION → SYSTEM → GROWTH
+              </span>
+              <span className="h-px w-10 bg-cyan/30" />
             </div>
           </div>
         </SectionReveal>

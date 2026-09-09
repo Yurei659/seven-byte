@@ -132,11 +132,18 @@ export function Navbar() {
                 onClick={onNavClick(link.href)}
                 aria-current={isActive ? "page" : undefined}
                 className={cn(
-                  "rounded-full px-3.5 py-2 font-display text-[11px] tracking-[0.18em] transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyan",
+                  "relative rounded-[var(--radius-control)] px-3.5 py-2 font-display text-[11px] tracking-[0.18em] transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyan",
                   isActive ? "text-foreground" : "text-muted hover:text-foreground",
                 )}
               >
                 {link.label}
+                <span
+                  aria-hidden
+                  className={cn(
+                    "absolute inset-x-3.5 -bottom-0.5 h-px bg-cyan transition-opacity duration-300",
+                    isActive ? "opacity-100" : "opacity-0",
+                  )}
+                />
               </a>
             );
           })}

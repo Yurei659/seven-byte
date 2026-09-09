@@ -5,7 +5,13 @@ import { Canvas } from "@react-three/fiber";
 import { Suspense, useMemo, type MutableRefObject } from "react";
 import { DigitalCore } from "@/components/3d/DigitalCore";
 import { SceneFallback } from "@/components/3d/SceneFallback";
-import { useIsMobile, useMousePosition, useReducedMotion, useWebGLSupport } from "@/lib/hooks";
+import {
+  useDocumentVisible,
+  useIsMobile,
+  useMousePositionRef,
+  useReducedMotion,
+  useWebGLSupport,
+} from "@/lib/hooks";
 import type { CoreState } from "@/lib/experience";
 
 type DigitalCoreCanvasProps = {
@@ -15,6 +21,7 @@ type DigitalCoreCanvasProps = {
   scrollProgressRef?: MutableRefObject<number>;
   interactive?: boolean;
   coreState?: CoreState;
+  contactCalm?: boolean;
 };
 
 function CoreScene({
@@ -23,27 +30,34 @@ function CoreScene({
   scrollProgressRef,
   interactive,
   coreState,
+  contactCalm,
+  paused,
 }: {
   intensity: "hero" | "compact" | "vision";
   scrollProgress: number;
   scrollProgressRef?: MutableRefObject<number>;
   interactive: boolean;
   coreState: CoreState;
+  contactCalm: boolean;
+  paused: boolean;
 }) {
   const isMobile = useIsMobile();
   const reducedMotion = useReducedMotion();
-  const mouse = useMousePosition(interactive && !isMobile && !reducedMotion);
+  const mouseRef = useMousePositionRef(interactive && !isMobile && !reducedMotion);
+  const zeroRef = useMousePositionRef(false);
 
   return (
     <>
-      <ambientLight intensity={0.35} />
+      <ambientLight intensity={0.32} />
       <DigitalCore
-        mouse={interactive && !reducedMotion ? mouse : { x: 0, y: 0 }}
+        mouseRef={interactive && !reducedMotion ? mouseRef : zeroRef}
         scrollProgress={scrollProgress}
         progressRef={scrollProgressRef}
         intensity={intensity}
         reduced={isMobile || reducedMotion}
         coreState={reducedMotion ? "CORE_IDLE" : coreState}
+        contactCalm={contactCalm}
+        paused={paused}
       />
       <AdaptiveDpr pixelated />
       <AdaptiveEvents />
@@ -59,13 +73,15 @@ export function DigitalCoreCanvas({
   scrollProgressRef,
   interactive = true,
   coreState = "CORE_IDLE",
+  contactCalm = false,
 }: DigitalCoreCanvasProps) {
   const webgl = useWebGLSupport();
   const isMobile = useIsMobile();
+  const visible = useDocumentVisible();
 
   const dpr = useMemo<[number, number]>(() => {
-    if (isMobile) return [1, 1.15];
-    return [1, 1.55];
+    if (isMobile) return [1, 1.1];
+    return [1, 1.5];
   }, [isMobile]);
 
   if (!webgl) {
@@ -77,6 +93,7 @@ export function DigitalCoreCanvas({
       <Suspense fallback={<SceneFallback />}>
         <Canvas
           dpr={dpr}
+          frameloop={visible ? "always" : "never"}
           gl={{
             antialias: !isMobile,
             alpha: true,
@@ -95,6 +112,8 @@ export function DigitalCoreCanvas({
             scrollProgressRef={scrollProgressRef}
             interactive={interactive}
             coreState={coreState}
+            contactCalm={contactCalm}
+            paused={!visible}
           />
         </Canvas>
       </Suspense>

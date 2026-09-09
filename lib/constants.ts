@@ -24,6 +24,7 @@ export const SERVICES = [
   {
     id: "01",
     title: "AI SOLUTIONS",
+    concept: "INTELLIGENCE",
     description: "AIを活用して、業務の意思決定と生産性を向上。",
     problem: "意思決定に必要な情報整理や分析に時間がかかる",
     solution: "業務に適したAI活用の仕組みを設計",
@@ -33,6 +34,7 @@ export const SERVICES = [
   {
     id: "02",
     title: "BUSINESS AUTOMATION",
+    concept: "EFFICIENCY",
     description: "繰り返し作業を自動化し、時間とコストを削減。",
     problem: "定型業務が担当者の時間を圧迫している",
     solution: "業務フローを整理し、自動処理へ接続",
@@ -42,6 +44,7 @@ export const SERVICES = [
   {
     id: "03",
     title: "SYSTEM DEVELOPMENT",
+    concept: "STRUCTURE",
     description: "企業の業務に合わせたWebシステムを設計・開発。",
     problem: "既存ツールでは業務に合わず、情報が分散している",
     solution: "業務に合わせた柔軟なシステムを設計・開発",

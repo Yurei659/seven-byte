@@ -136,7 +136,7 @@ export function Contact() {
           <form
             onSubmit={onSubmit}
             noValidate
-            className="glass rounded-2xl p-5 transition-[border-color,box-shadow] duration-300 focus-within:border-cyan/25 focus-within:shadow-[0_0_40px_rgba(34,211,238,0.05)] sm:p-8"
+            className="glass relative rounded-[var(--radius-panel)] p-5 transition-[border-color,box-shadow] duration-300 focus-within:border-cyan/25 focus-within:shadow-[0_0_40px_rgba(34,211,238,0.05)] sm:p-8"
             aria-describedby="contact-status"
           >
             <div className="grid gap-5 sm:grid-cols-2">
@@ -191,7 +191,7 @@ export function Contact() {
                 value={data.message}
                 onChange={onChange("message")}
                 disabled={state === "loading"}
-                className="w-full resize-y rounded-xl border border-white/10 bg-white/[0.03] px-4 py-3 font-jp text-sm text-foreground outline-none transition-colors placeholder:text-muted/50 focus:border-cyan/40 focus:ring-1 focus:ring-cyan/30 disabled:opacity-60"
+                className="w-full resize-y rounded-[var(--radius-control)] border border-white/10 bg-white/[0.03] px-4 py-3.5 font-jp text-sm text-foreground outline-none transition-colors placeholder:text-muted/50 focus:border-cyan/40 focus:ring-1 focus:ring-cyan/30 disabled:opacity-60"
                 placeholder="ご相談内容をご記入ください"
               />
               <p className="mt-2 text-right font-display text-[10px] tracking-wide text-muted/60">
@@ -288,7 +288,7 @@ function Field({
         maxLength={maxLength}
         disabled={disabled}
         className={cn(
-          "min-h-12 w-full rounded-xl border border-white/10 bg-white/[0.03] px-4 py-3 font-jp text-sm text-foreground outline-none transition-colors",
+          "min-h-12 w-full rounded-[var(--radius-control)] border border-white/10 bg-white/[0.03] px-4 py-3 font-jp text-sm text-foreground outline-none transition-colors",
           "placeholder:text-muted/50 focus:border-cyan/40 focus:ring-1 focus:ring-cyan/30 disabled:opacity-60",
         )}
       />
