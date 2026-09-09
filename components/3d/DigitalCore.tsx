@@ -119,9 +119,14 @@ function SpatialNodes({
   reduced: boolean;
 }) {
   const base = useMemo(() => createFibonacciSphere(count, radius), [count, radius]);
-  const current = useMemo(() => new Float32Array(base), [base]);
+  const positions = useMemo(() => new Float32Array(base), [base]);
+  const currentRef = useRef(positions);
   const ref = useRef<THREE.Points>(null);
   const baseVec = useMemo(() => new THREE.Vector3(), []);
+
+  useEffect(() => {
+    currentRef.current = new Float32Array(base);
+  }, [base]);
 
   useFrame((state, delta) => {
     if (!ref.current) return;
@@ -129,6 +134,7 @@ function SpatialNodes({
     const t = state.clock.elapsedTime;
     const mode = modeRef.current;
     const drift = driftRef.current;
+    const current = currentRef.current;
 
     for (let i = 0; i < count; i += 1) {
       baseVec.set(base[i * 3], base[i * 3 + 1], base[i * 3 + 2]);
@@ -152,7 +158,7 @@ function SpatialNodes({
   return (
     <points ref={ref}>
       <bufferGeometry>
-        <bufferAttribute attach="attributes-position" args={[current, 3]} />
+        <bufferAttribute attach="attributes-position" args={[positions, 3]} />
       </bufferGeometry>
       <pointsMaterial
         color={color}

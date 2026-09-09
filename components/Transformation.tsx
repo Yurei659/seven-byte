@@ -7,16 +7,16 @@ import {
   useTransform,
 } from "framer-motion";
 import { useRef } from "react";
-import { TRANSFORMAT_COLUMNS } from "@/lib/constants";
+import { TRANSFORMATION_COLUMNS } from "@/lib/constants";
 import { Container } from "@/components/ui/Container";
 import { SectionLabel } from "@/components/ui/SectionLabel";
 import { SectionReveal } from "@/components/ui/SectionReveal";
 import { cn } from "@/lib/utils";
 
 const PHASES = [
-  { key: "before", label: "BEFORE", items: TRANSFORMAT_COLUMNS.before },
-  { key: "core", label: "SEVEN BYTE", items: TRANSFORMAT_COLUMNS.core },
-  { key: "after", label: "AFTER", items: TRANSFORMAT_COLUMNS.after },
+  { key: "before", label: "BEFORE", items: TRANSFORMATION_COLUMNS.before },
+  { key: "core", label: "SEVEN BYTE", items: TRANSFORMATION_COLUMNS.core },
+  { key: "after", label: "AFTER", items: TRANSFORMATION_COLUMNS.after },
 ] as const;
 
 function CoreItem({
@@ -185,7 +185,7 @@ export function Transformation() {
               className="absolute inset-0"
               aria-hidden
             >
-              {TRANSFORMAT_COLUMNS.before.map((item, i) => (
+              {TRANSFORMATION_COLUMNS.before.map((item, i) => (
                 <li
                   key={item}
                   className="absolute font-jp text-sm text-muted"
@@ -202,7 +202,7 @@ export function Transformation() {
             </motion.ul>
 
             <ul className="absolute inset-0 flex flex-col items-center justify-center gap-3">
-              {TRANSFORMAT_COLUMNS.core.map((item, i) => (
+              {TRANSFORMATION_COLUMNS.core.map((item, i) => (
                 <CoreItem
                   key={item}
                   item={item}
@@ -216,7 +216,7 @@ export function Transformation() {
               style={{ opacity: afterOpacity, x: afterX }}
               className="absolute inset-0 flex flex-col justify-center gap-3 pl-[18%]"
             >
-              {TRANSFORMAT_COLUMNS.after.map((item) => (
+              {TRANSFORMATION_COLUMNS.after.map((item) => (
                 <li
                   key={item}
                   className="flex items-center gap-4 font-jp text-sm text-foreground"
