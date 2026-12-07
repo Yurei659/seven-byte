@@ -1,0 +1,1587 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Seven Byte | 日本の事業者向けサイト制作</title>
+  <meta name="description" content="Seven Byte — Hamamatsu. サイト制作・LP、自動見積もり、多言語対応、デジタルカタログ。最短48時間で納品。" />
+  <meta name="theme-color" content="#0F172A" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Seven Byte | 日本の事業者向けサイト制作" />
+  <meta property="og:description" content="サイト制作・LP、自動見積もり、日英葡対応。浜松拠点・最短48時間納品。お見積もり無料。" />
+  <meta property="og:locale" content="ja_JP" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230F172A'/%3E%3Ctext x='32' y='42' text-anchor='middle' font-family='Arial,sans-serif' font-size='28' font-weight='700' fill='%232563EB'%3E7%3C/text%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+JP:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            ink: '#0F172A',
+            slateText: '#1E293B',
+            ice: '#F1F5F9',
+            line: '#E2E8F0',
+            royal: '#2563EB',
+            whatsapp: '#16A34A',
+            linegreen: '#06C755'
+          },
+          fontFamily: {
+            sans: ['"Noto Sans JP"', 'Inter', 'sans-serif']
+          },
+          boxShadow: {
+            soft: '0 10px 40px -18px rgba(15, 23, 42, 0.18)'
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    :root {
+      --ink: #0F172A;
+      --royal: #2563EB;
+      --ice: #F1F5F9;
+      --line: #E2E8F0;
+      --text: #1E293B;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: "Noto Sans JP", Inter, sans-serif;
+      color: var(--text);
+      background: #FFFFFF;
+    }
+
+    .nav-blur {
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+    }
+
+    .hero-mesh {
+      background:
+        radial-gradient(ellipse 80% 60% at 85% 20%, rgba(37, 99, 235, 0.12), transparent 55%),
+        radial-gradient(ellipse 60% 50% at 10% 80%, rgba(15, 23, 42, 0.06), transparent 50%),
+        linear-gradient(180deg, #FFFFFF 0%, #F8FAFC 100%);
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(18px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .lang-btn.active {
+      color: #2563EB;
+      font-weight: 700;
+    }
+
+    .faq-answer {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.35s ease, padding 0.35s ease, opacity 0.25s ease;
+      opacity: 0;
+    }
+    .faq-item.open .faq-answer {
+      max-height: 220px;
+      opacity: 1;
+      padding-top: 0.75rem;
+    }
+    .faq-item.open .faq-chevron {
+      transform: rotate(180deg);
+    }
+
+    .toast {
+      transform: translateY(120%);
+      opacity: 0;
+      transition: transform 0.35s ease, opacity 0.35s ease;
+    }
+    .toast.show {
+      transform: translateY(0);
+      opacity: 1;
+    }
+
+    .preview-auto {
+      background: linear-gradient(145deg, #0B1220 0%, #1E3A5F 55%, #2563EB 100%);
+    }
+    .preview-beauty {
+      background: linear-gradient(145deg, #1A1030 0%, #4C1D95 45%, #DB2777 100%);
+    }
+    .preview-home {
+      background: linear-gradient(145deg, #0F172A 0%, #14532D 50%, #15803D 100%);
+    }
+
+    .ba-before {
+      background: linear-gradient(160deg, #94A3B8 0%, #64748B 45%, #475569 100%);
+    }
+    .ba-after {
+      background: linear-gradient(160deg, #0B1220 0%, #1E3A5F 50%, #2563EB 100%);
+    }
+
+    .check-card:has(input:checked) {
+      border-color: #2563EB;
+      background: #EFF6FF;
+    }
+
+    .demo-modal {
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s ease;
+    }
+    .demo-modal.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+    .demo-modal .demo-panel {
+      transform: translateY(16px) scale(0.98);
+      transition: transform 0.25s ease;
+    }
+    .demo-modal.open .demo-panel {
+      transform: translateY(0) scale(1);
+    }
+
+    .estimate-pulse {
+      animation: estimatePulse 0.55s ease;
+    }
+    @keyframes estimatePulse {
+      0% { transform: scale(1); opacity: 1; }
+      35% { transform: scale(1.03); opacity: 0.85; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+
+    .nav-link.active {
+      color: #2563EB;
+      font-weight: 600;
+    }
+
+    .mobile-cta {
+      transform: translateY(110%);
+      transition: transform 0.3s ease, opacity 0.3s ease;
+      opacity: 0;
+      pointer-events: none;
+    }
+    .mobile-cta.visible {
+      transform: translateY(0);
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    @media (max-width: 639px) {
+      body { padding-bottom: 5.5rem; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .reveal { opacity: 1; transform: none; transition: none; }
+      .estimate-pulse { animation: none; }
+      .mobile-cta { transition: none; }
+    }
+  </style>
+</head>
+<body class="antialiased">
+  <a href="#top" class="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-[80] focus:rounded-lg focus:bg-royal focus:px-4 focus:py-2 focus:text-sm focus:text-white" data-i18n="skipLink">本文へスキップ</a>
+
+  <!-- Toast -->
+  <div id="toast" class="toast fixed bottom-24 left-1/2 z-[70] -translate-x-1/2 rounded-xl bg-ink px-5 py-3 text-sm text-white shadow-soft sm:bottom-6" role="status" aria-live="polite">
+    <span data-i18n="toastCopied">コピーしました</span>
+    <span class="ml-2 font-semibold tracking-wide">070-2227-5634</span>
+  </div>
+
+  <!-- Mobile conversion bar -->
+  <div id="mobileCta" class="mobile-cta fixed inset-x-0 bottom-0 z-[60] border-t border-line bg-white/95 p-3 backdrop-blur sm:hidden" role="region" aria-label="Quick actions">
+    <div class="mx-auto flex max-w-6xl gap-2">
+      <a href="https://wa.me/817022275634" target="_blank" rel="noopener noreferrer" class="inline-flex flex-1 items-center justify-center rounded-xl bg-whatsapp px-3 py-3 text-sm font-semibold text-white" data-i18n="heroCtaSecondary">WhatsAppで相談</a>
+      <a href="#simulator" class="inline-flex flex-1 items-center justify-center rounded-xl bg-royal px-3 py-3 text-sm font-semibold text-white" data-i18n="navCta">相談する</a>
+    </div>
+  </div>
+
+  <!-- Header -->
+  <header class="nav-blur fixed inset-x-0 top-0 z-50 border-b border-line">
+    <div class="mx-auto flex h-14 max-w-6xl items-center justify-between gap-2 px-3 sm:h-16 sm:gap-3 sm:px-6">
+      <a href="#top" class="shrink-0 text-base font-bold tracking-tight text-ink sm:text-lg">Seven Byte</a>
+
+      <nav class="hidden items-center gap-6 text-sm text-slateText/80 lg:flex" aria-label="Main">
+        <a href="#services" class="nav-link transition hover:text-royal" data-i18n="navServices">サービス・料金</a>
+        <a href="#process" class="nav-link transition hover:text-royal" data-i18n="navProcess">進め方</a>
+        <a href="#portfolio" class="nav-link transition hover:text-royal" data-i18n="navPortfolio">事例</a>
+        <a href="#simulator" class="nav-link transition hover:text-royal" data-i18n="navSimulator">シミュレーター</a>
+        <a href="#faq" class="nav-link transition hover:text-royal" data-i18n="navFaq">FAQ</a>
+      </nav>
+
+      <div class="flex min-w-0 items-center gap-1.5 sm:gap-3">
+        <div class="flex shrink-0 items-center gap-0.5 rounded-lg border border-line bg-white px-1 py-1 text-[11px] leading-none sm:gap-1 sm:px-2 sm:text-sm" role="group" aria-label="Language">
+          <button type="button" class="lang-btn active whitespace-nowrap px-1 py-0.5 transition hover:text-royal sm:px-1.5" data-lang="ja">日本語</button>
+          <span class="text-line">|</span>
+          <button type="button" class="lang-btn whitespace-nowrap px-1 py-0.5 transition hover:text-royal sm:px-1.5" data-lang="pt">PT</button>
+          <span class="text-line">|</span>
+          <button type="button" class="lang-btn whitespace-nowrap px-1 py-0.5 transition hover:text-royal sm:px-1.5" data-lang="en">EN</button>
+        </div>
+        <a href="#simulator" class="hidden items-center whitespace-nowrap rounded-lg bg-royal px-3 py-2 text-xs font-semibold text-white shadow-sm transition hover:bg-blue-700 sm:inline-flex sm:text-sm" data-i18n="navCta">相談する</a>
+        <button id="menuBtn" type="button" class="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-line text-ink sm:h-9 sm:w-9 lg:hidden" aria-label="Menu" aria-expanded="false">
+          <svg class="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 7h16M4 12h16M4 17h16"/></svg>
+        </button>
+      </div>
+    </div>
+    <div id="mobileMenu" class="hidden border-t border-line bg-white lg:hidden">
+      <nav class="mx-auto flex max-w-6xl flex-col gap-1 px-4 py-3 text-sm">
+        <a href="#services" class="rounded-lg px-3 py-2 hover:bg-ice" data-i18n="navServices">サービス・料金</a>
+        <a href="#process" class="rounded-lg px-3 py-2 hover:bg-ice" data-i18n="navProcess">進め方</a>
+        <a href="#portfolio" class="rounded-lg px-3 py-2 hover:bg-ice" data-i18n="navPortfolio">事例</a>
+        <a href="#simulator" class="rounded-lg px-3 py-2 hover:bg-ice" data-i18n="navSimulator">シミュレーター</a>
+        <a href="#faq" class="rounded-lg px-3 py-2 hover:bg-ice" data-i18n="navFaq">FAQ</a>
+        <a href="#simulator" class="mt-1 rounded-lg bg-royal px-3 py-2.5 text-center font-semibold text-white hover:bg-blue-700" data-i18n="navCta">相談する</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Hero -->
+    <section class="hero-mesh relative overflow-hidden pt-14 sm:pt-16">
+      <div class="mx-auto grid min-h-[calc(100vh-3.5rem)] max-w-6xl items-center gap-10 px-4 py-14 sm:min-h-[calc(100vh-4rem)] sm:px-6 lg:grid-cols-2 lg:gap-14 lg:py-20">
+        <div class="reveal">
+          <p class="mb-4 text-sm font-semibold tracking-[0.18em] text-royal uppercase">Seven Byte</p>
+          <h1 class="text-3xl font-bold leading-tight tracking-tight text-ink sm:text-4xl lg:text-[2.75rem]" data-i18n="heroTitle">
+            日本の事業者向け。<br />最短48時間でサイト納品。
+          </h1>
+          <p class="mt-5 max-w-xl text-base leading-relaxed text-slateText/80 sm:text-lg" data-i18n="heroSubtitle">
+            サイト制作・LP、自動見積もりフォーム、日英葡の多言語対応、LINE / WhatsApp連携まで。浜松を拠点に、わかりやすく・すばやくお届けします。
+          </p>
+          <div class="mt-8 flex flex-wrap items-center gap-3">
+            <a href="#simulator" class="inline-flex items-center justify-center rounded-xl bg-royal px-6 py-3.5 text-sm font-semibold text-white shadow-soft transition hover:bg-blue-700" data-i18n="heroCtaPrimary">
+              プロジェクトをシミュレート
+            </a>
+            <a href="https://wa.me/817022275634" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center rounded-xl border border-ink/15 bg-white px-6 py-3.5 text-sm font-semibold text-ink transition hover:border-royal hover:text-royal" data-i18n="heroCtaSecondary">
+              WhatsAppで相談
+            </a>
+          </div>
+          <p class="mt-4">
+            <a id="bookingBtnHero" href="#" target="_blank" rel="noopener noreferrer" class="text-sm font-semibold text-royal underline-offset-4 hover:underline" data-i18n="bookingCta">
+              15分ヒアリング予約
+            </a>
+          </p>
+          <p id="slotsBanner" class="mt-4 inline-flex items-center gap-2 rounded-lg border border-amber-200 bg-amber-50 px-3 py-1.5 text-xs font-medium text-amber-900">
+            <span class="h-1.5 w-1.5 animate-pulse rounded-full bg-amber-500"></span>
+            <span data-i18n-slots>今週の制作枠: 残り2</span>
+          </p>
+          <ul class="mt-5 flex flex-wrap gap-x-5 gap-y-2 text-sm text-slateText/70">
+            <li class="inline-flex items-center gap-2">
+              <span class="h-1.5 w-1.5 rounded-full bg-royal"></span>
+              <span data-i18n="trustFree">お見積もり無料</span>
+            </li>
+            <li class="inline-flex items-center gap-2">
+              <span class="h-1.5 w-1.5 rounded-full bg-royal"></span>
+              <span data-i18n="trustFast">最短48時間納品</span>
+            </li>
+            <li class="inline-flex items-center gap-2">
+              <span class="h-1.5 w-1.5 rounded-full bg-royal"></span>
+              <span data-i18n="trustLocal">浜松拠点・日英葡対応</span>
+            </li>
+          </ul>
+        </div>
+
+        <div class="reveal relative" style="transition-delay:120ms">
+          <div class="relative overflow-hidden rounded-2xl border border-line bg-white p-5 shadow-soft sm:p-7">
+            <div class="absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-ink via-royal to-blue-400"></div>
+            <div class="mb-6 flex items-center justify-between">
+              <div>
+                <p class="text-xs font-medium tracking-wide text-slateText/60" data-i18n="heroCardLabel">納品スピード</p>
+                <p class="mt-1 text-2xl font-bold text-ink" data-i18n="heroCardValue">最短 48 時間</p>
+              </div>
+              <div class="flex h-12 w-12 items-center justify-center rounded-full bg-royal/10 text-royal">
+                <svg class="h-6 w-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+              </div>
+            </div>
+            <ul class="space-y-3 text-sm text-slateText">
+              <li class="flex items-start gap-3 rounded-xl bg-ice px-4 py-3">
+                <span class="mt-0.5 inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-royal text-[10px] font-bold text-white">1</span>
+                <span data-i18n="heroPoint1">スマホ最適化のLP / サイト</span>
+              </li>
+              <li class="flex items-start gap-3 rounded-xl bg-ice px-4 py-3">
+                <span class="mt-0.5 inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-royal text-[10px] font-bold text-white">2</span>
+                <span data-i18n="heroPoint2">画面上で見積もりをシミュレート</span>
+              </li>
+              <li class="flex items-start gap-3 rounded-xl bg-ice px-4 py-3">
+                <span class="mt-0.5 inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-royal text-[10px] font-bold text-white">3</span>
+                <span data-i18n="heroPoint3">日本語 / ポルトガル語 / 英語</span>
+              </li>
+              <li class="flex items-start gap-3 rounded-xl bg-ice px-4 py-3">
+                <span class="mt-0.5 inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-royal text-[10px] font-bold text-white">4</span>
+                <span data-i18n="heroPoint4">LINE・WhatsAppでそのまま問い合わせ</span>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Social proof -->
+    <section id="social" class="border-y border-line bg-white py-16 sm:py-20">
+      <div class="mx-auto max-w-6xl px-4 sm:px-6">
+        <div class="reveal grid gap-6 sm:grid-cols-3">
+          <div class="rounded-2xl border border-line bg-ice/50 px-5 py-6 text-center">
+            <p class="text-3xl font-bold text-ink">40+</p>
+            <p class="mt-1 text-sm text-slateText/70" data-i18n="statSites">公開サイト / LP</p>
+          </div>
+          <div class="rounded-2xl border border-line bg-ice/50 px-5 py-6 text-center">
+            <p class="text-3xl font-bold text-ink">48h</p>
+            <p class="mt-1 text-sm text-slateText/70" data-i18n="statSpeed">標準構成の最短納品</p>
+          </div>
+          <div class="rounded-2xl border border-line bg-ice/50 px-5 py-6 text-center">
+            <p class="text-3xl font-bold text-ink">JP/PT/EN</p>
+            <p class="mt-1 text-sm text-slateText/70" data-i18n="statLang">地元＋国際のお客様対応</p>
+          </div>
+        </div>
+
+        <div class="reveal mt-10 grid gap-5 md:grid-cols-3">
+          <blockquote class="rounded-2xl border border-line p-5">
+            <p class="text-sm leading-relaxed text-slateText" data-i18n="t1Quote">「車検の問い合わせがLINEで増えた。スマホでも見やすくて助かります。」</p>
+            <footer class="mt-4 text-sm font-semibold text-ink" data-i18n="t1Name">高橋様 · 浜松市 車検整備</footer>
+          </blockquote>
+          <blockquote class="rounded-2xl border border-line p-5">
+            <p class="text-sm leading-relaxed text-slateText" data-i18n="t2Quote">「日・葡・英で切り替えできるので、外国人のお客様にも説明しやすい。」</p>
+            <footer class="mt-4 text-sm font-semibold text-ink" data-i18n="t2Name">Oliveira様 · 磐田市 美容サロン</footer>
+          </blockquote>
+          <blockquote class="rounded-2xl border border-line p-5">
+            <p class="text-sm leading-relaxed text-slateText" data-i18n="t3Quote">「見積シミュレーター付きで、相談の質が上がった。納品も早かった。」</p>
+            <footer class="mt-4 text-sm font-semibold text-ink" data-i18n="t3Name">鈴木様 · 静岡県 住宅リフォーム</footer>
+          </blockquote>
+        </div>
+      </div>
+    </section>
+
+    <!-- Services -->
+    <section id="services" class="bg-ice py-20 sm:py-24">
+      <div class="mx-auto max-w-6xl px-4 sm:px-6">
+        <div class="reveal max-w-2xl">
+          <p class="text-sm font-semibold tracking-wide text-royal" data-i18n="servicesEyebrow">サービス・料金</p>
+          <h2 class="mt-2 text-3xl font-bold tracking-tight text-ink" data-i18n="servicesTitle">明確な料金目安で、すぐ検討できます</h2>
+          <p class="mt-3 text-slateText/75" data-i18n="servicesSubtitle">必要なものだけを組み合わせ。すべて円建てで表示します。</p>
+        </div>
+
+        <div class="reveal mt-8 flex flex-wrap gap-2">
+          <span class="inline-flex items-center rounded-lg border border-line bg-white px-3 py-1.5 text-xs font-medium text-ink" data-i18n="sealFree">見積無料</span>
+          <span class="inline-flex items-center rounded-lg border border-line bg-white px-3 py-1.5 text-xs font-medium text-ink" data-i18n="sealNoPush">押し売りなし</span>
+          <span class="inline-flex items-center rounded-lg border border-line bg-white px-3 py-1.5 text-xs font-medium text-ink" data-i18n="sealRevision">修正1回込み</span>
+        </div>
+
+        <div class="mt-12 grid gap-5 md:grid-cols-2">
+          <article class="reveal rounded-2xl border border-line bg-white p-6 shadow-sm transition hover:-translate-y-0.5 hover:shadow-soft">
+            <div class="flex h-11 w-11 items-center justify-center rounded-xl bg-royal/10 text-royal">
+              <svg class="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+            </div>
+            <h3 class="mt-4 text-lg font-bold text-ink" data-i18n="svc1Title">サイト制作・LP</h3>
+            <p class="mt-2 text-sm leading-relaxed text-slateText/75" data-i18n="svc1Desc">スマホとPCで速く・見やすく。問い合わせにつながる構成に最適化します。</p>
+            <p class="mt-5 text-2xl font-bold tracking-tight text-royal">¥50,000 〜 ¥120,000</p>
+          </article>
+
+          <article class="reveal rounded-2xl border border-line bg-white p-6 shadow-sm transition hover:-translate-y-0.5 hover:shadow-soft" style="transition-delay:60ms">
+            <div class="flex h-11 w-11 items-center justify-center rounded-xl bg-royal/10 text-royal">
+              <svg class="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 7h6m0 10v-3m-3 3h.01M9 17h.01M9 14h.01M12 14h.01M15 11h.01M12 11h.01M9 11h.01M7 21h10a2 2 0 002-2V5a2 2 0 00-2-2H7a2 2 0 00-2 2v14a2 2 0 002 2z"/></svg>
+            </div>
+            <h3 class="mt-4 text-lg font-bold text-ink" data-i18n="svc2Title">自動見積もりフォーム</h3>
+            <p class="mt-2 text-sm leading-relaxed text-slateText/75" data-i18n="svc2Desc">訪問者が画面上でサービスを選び、完成した見積サマリーをLINE / WhatsAppへ送信。</p>
+            <p class="mt-5 text-2xl font-bold tracking-tight text-royal">+¥20,000 〜 ¥45,000</p>
+          </article>
+
+          <article class="reveal rounded-2xl border border-line bg-white p-6 shadow-sm transition hover:-translate-y-0.5 hover:shadow-soft" style="transition-delay:120ms">
+            <div class="flex h-11 w-11 items-center justify-center rounded-xl bg-royal/10 text-royal">
+              <svg class="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5h12M9 3v2m1.048 9.5A18.022 18.022 0 016.412 9m6.088 9h7M11 21l5-10 5 10M12.751 5C11.783 10.77 8.07 15.61 3 18.129"/></svg>
+            </div>
+            <h3 class="mt-4 text-lg font-bold text-ink" data-i18n="svc3Title">多言語対応・日英葡</h3>
+            <p class="mt-2 text-sm leading-relaxed text-slateText/75" data-i18n="svc3Desc">同じサイト内で日本語・ポルトガル語・英語を切り替え。地元と国際の両方のお客様へ。</p>
+            <p class="mt-5 text-2xl font-bold tracking-tight text-royal">+¥15,000 〜 ¥35,000</p>
+          </article>
+
+          <article class="reveal rounded-2xl border border-line bg-white p-6 shadow-sm transition hover:-translate-y-0.5 hover:shadow-soft" style="transition-delay:180ms">
+            <div class="flex h-11 w-11 items-center justify-center rounded-xl bg-royal/10 text-royal">
+              <svg class="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"/></svg>
+            </div>
+            <h3 class="mt-4 text-lg font-bold text-ink" data-i18n="svc4Title">デジタルカタログ</h3>
+            <p class="mt-2 text-sm leading-relaxed text-slateText/75" data-i18n="svc4Desc">サービス・プラン・商品を整理したオンライン展示。各項目からすぐ問い合わせ可能。</p>
+            <p class="mt-5 text-2xl font-bold tracking-tight text-royal">¥50,000 〜 ¥100,000</p>
+          </article>
+        </div>
+
+        <p class="reveal mt-8 text-center text-sm text-slateText/60" data-i18n="priceNote">※内容・ページ構成により変動します。お見積もりは無料です。</p>
+
+        <!-- Comparison -->
+        <div class="reveal mt-12 overflow-hidden rounded-2xl border border-line bg-white">
+          <div class="border-b border-line bg-ice/70 px-5 py-4 sm:px-6">
+            <h3 class="text-lg font-bold text-ink" data-i18n="compareTitle">シンプル比較</h3>
+            <p class="mt-1 text-sm text-slateText/70" data-i18n="compareSubtitle">まずはLPだけでも、セットでも始められます。</p>
+          </div>
+          <div class="grid md:grid-cols-2">
+            <div class="border-b border-line p-5 md:border-b-0 md:border-r sm:p-6">
+              <p class="text-xs font-semibold uppercase tracking-wide text-slateText/50" data-i18n="compareBasicLabel">ベーシック</p>
+              <p class="mt-2 text-xl font-bold text-ink" data-i18n="compareBasicTitle">LP / サイトのみ</p>
+              <p class="mt-2 text-sm text-slateText/75" data-i18n="compareBasicDesc">スマホ最適化の1サイト。問い合わせボタン付き。</p>
+              <p class="mt-4 text-lg font-bold text-royal">¥50,000 〜 ¥120,000</p>
+            </div>
+            <div class="bg-royal/[0.03] p-5 sm:p-6">
+              <p class="text-xs font-semibold uppercase tracking-wide text-royal" data-i18n="comparePlusLabel">おすすめ</p>
+              <p class="mt-2 text-xl font-bold text-ink" data-i18n="comparePlusTitle">LP + 見積 + 日英葡</p>
+              <p class="mt-2 text-sm text-slateText/75" data-i18n="comparePlusDesc">自動見積もりと3言語切替までセット。問い合わせの質が上がります。</p>
+              <p class="mt-4 text-lg font-bold text-royal">¥85,000 〜 ¥200,000</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Process -->
+    <section id="process" class="bg-white py-20 sm:py-24">
+      <div class="mx-auto max-w-6xl px-4 sm:px-6">
+        <div class="reveal max-w-2xl">
+          <p class="text-sm font-semibold tracking-wide text-royal" data-i18n="processEyebrow">進め方</p>
+          <h2 class="mt-2 text-3xl font-bold tracking-tight text-ink" data-i18n="processTitle">シンプルな3ステップ</h2>
+          <p class="mt-3 text-slateText/75" data-i18n="processSubtitle">打ち合わせから公開まで、迷わず進められます。</p>
+        </div>
+
+        <div class="mt-12 grid gap-6 md:grid-cols-3">
+          <div class="reveal relative rounded-2xl border border-line p-6">
+            <span class="text-4xl font-bold text-royal/20">01</span>
+            <h3 class="mt-3 text-lg font-bold text-ink" data-i18n="step1Title">15分のヒアリング</h3>
+            <p class="mt-2 text-sm leading-relaxed text-slateText/75" data-i18n="step1Desc">オンライン、または浜松エリアにて。業種・目的・必須ページを短時間で整理します。</p>
+            <a id="bookingBtnProcess" href="#" target="_blank" rel="noopener noreferrer" class="mt-4 inline-flex text-sm font-semibold text-royal hover:underline" data-i18n="bookingCta">15分ヒアリング予約</a>
+          </div>
+          <div class="reveal relative rounded-2xl border border-line p-6" style="transition-delay:80ms">
+            <span class="text-4xl font-bold text-royal/20">02</span>
+            <h3 class="mt-3 text-lg font-bold text-ink" data-i18n="step2Title">制作・設定（最短48時間）</h3>
+            <p class="mt-2 text-sm leading-relaxed text-slateText/75" data-i18n="step2Desc">デザイン、文言、見積もり機能、多言語切替までを一気に構築します。</p>
+          </div>
+          <div class="reveal relative rounded-2xl border border-line p-6" style="transition-delay:160ms">
+            <span class="text-4xl font-bold text-royal/20">03</span>
+            <h3 class="mt-3 text-lg font-bold text-ink" data-i18n="step3Title">公開・問い合わせ開始</h3>
+            <p class="mt-2 text-sm leading-relaxed text-slateText/75" data-i18n="step3Desc">公開後すぐにLINE / WhatsAppでお問い合わせを受け取れる状態にします。</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Portfolio -->
+    <section id="portfolio" class="bg-ice py-20 sm:py-24">
+      <div class="mx-auto max-w-6xl px-4 sm:px-6">
+        <div class="reveal max-w-2xl">
+          <p class="text-sm font-semibold tracking-wide text-royal" data-i18n="portfolioEyebrow">事例</p>
+          <h2 class="mt-2 text-3xl font-bold tracking-tight text-ink" data-i18n="portfolioTitle">業種別のデモ構成</h2>
+          <p class="mt-3 text-slateText/75" data-i18n="portfolioSubtitle">クリックするとシミュレーターに業種がセットされます。</p>
+        </div>
+
+        <!-- Before / After featured -->
+        <div class="reveal mt-10 overflow-hidden rounded-2xl border border-line bg-white shadow-sm">
+          <div class="grid lg:grid-cols-2">
+            <div class="ba-before relative min-h-[220px] p-5 text-white sm:p-6">
+              <span class="inline-flex rounded-md bg-black/25 px-2.5 py-1 text-[11px] font-semibold uppercase tracking-wide" data-i18n="baBefore">Before</span>
+              <div class="mt-8 space-y-2 opacity-80">
+                <div class="h-3 w-2/3 rounded bg-white/30"></div>
+                <div class="h-3 w-full rounded bg-white/20"></div>
+                <div class="h-3 w-5/6 rounded bg-white/20"></div>
+                <div class="mt-6 grid grid-cols-2 gap-2">
+                  <div class="h-16 rounded bg-white/15"></div>
+                  <div class="h-16 rounded bg-white/10"></div>
+                </div>
+              </div>
+              <p class="absolute bottom-5 left-5 right-5 text-sm text-white/85" data-i18n="baBeforeNote">名刺サイト・連絡先が埋もれ、スマホで読みにくい状態。</p>
+            </div>
+            <div class="ba-after relative min-h-[220px] p-5 text-white sm:p-6">
+              <span class="inline-flex rounded-md bg-white/20 px-2.5 py-1 text-[11px] font-semibold uppercase tracking-wide" data-i18n="baAfter">After</span>
+              <p class="mt-6 text-xs tracking-widest text-white/60">LIVE DEMO</p>
+              <h3 class="mt-2 text-2xl font-bold" data-i18n="ex1Title">車検・整備工場</h3>
+              <p class="mt-3 max-w-sm text-sm text-white/80" data-i18n="baAfterNote">料金・予約・LINEが第一画面。問い合わせ導線が明確。</p>
+              <div class="mt-6 flex flex-wrap gap-2">
+                <button type="button" id="openLiveDemo" class="inline-flex items-center justify-center rounded-xl bg-white px-4 py-2.5 text-sm font-semibold text-ink transition hover:bg-ice" data-i18n="baLiveDemo">ライブデモを見る</button>
+                <button type="button" data-segment="auto" class="segment-btn inline-flex items-center justify-center rounded-xl border border-white/30 px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-white/10" data-i18n="exSelect">この業種で見積もる</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="mt-12 grid gap-6 md:grid-cols-3">
+          <article class="reveal overflow-hidden rounded-2xl border border-line bg-white shadow-sm">
+            <div class="preview-auto relative h-44 p-5 text-white">
+              <div class="absolute inset-0 opacity-30" style="background-image:radial-gradient(circle at 70% 30%,#fff3,transparent 40%),linear-gradient(90deg,transparent 0 8px,#ffffff0d 8px 9px),linear-gradient(#ffffff0d 1px,transparent 1px);background-size:auto,18px 18px,18px 18px;"></div>
+              <div class="relative">
+                <p class="text-xs uppercase tracking-widest text-white/70">Demo 01</p>
+                <h3 class="mt-2 text-xl font-bold" data-i18n="ex1Title">車検・整備工場</h3>
+                <p class="mt-8 inline-block rounded-md bg-white/15 px-3 py-1 text-xs backdrop-blur" data-i18n="ex1Tag">予約・料金案内・LINE</p>
+              </div>
+            </div>
+            <div class="p-5">
+              <p class="text-sm text-slateText/75" data-i18n="ex1Desc">車検・オイル交換・ロードサービスのメニューを整理し、すぐ相談できるLP。</p>
+              <div class="mt-4 grid grid-cols-2 gap-2">
+                <button type="button" class="open-demo inline-flex items-center justify-center rounded-xl border border-line px-3 py-2.5 text-sm font-semibold text-ink transition hover:border-royal hover:text-royal" data-i18n="baLiveDemo">ライブデモを見る</button>
+                <button type="button" data-segment="auto" class="segment-btn inline-flex items-center justify-center rounded-xl bg-royal px-3 py-2.5 text-sm font-semibold text-white transition hover:bg-blue-700" data-i18n="exSelect">この業種で見積もる</button>
+              </div>
+            </div>
+          </article>
+
+          <article class="reveal overflow-hidden rounded-2xl border border-line bg-white shadow-sm" style="transition-delay:80ms">
+            <div class="preview-beauty relative h-44 p-5 text-white">
+              <div class="absolute inset-0 opacity-25" style="background-image:radial-gradient(circle at 20% 80%,#fff4,transparent 35%),radial-gradient(circle at 90% 10%,#fff2,transparent 30%);"></div>
+              <div class="relative">
+                <p class="text-xs uppercase tracking-widest text-white/70">Demo 02</p>
+                <h3 class="mt-2 text-xl font-bold" data-i18n="ex2Title">美容サロン・クリニック</h3>
+                <p class="mt-8 inline-block rounded-md bg-white/15 px-3 py-1 text-xs backdrop-blur" data-i18n="ex2Tag">メニュー・症例・予約導線</p>
+              </div>
+            </div>
+            <div class="p-5">
+              <p class="text-sm text-slateText/75" data-i18n="ex2Desc">施術メニューと料金を美しく提示し、予約・相談をスムーズに。</p>
+              <button type="button" data-segment="clinic" class="segment-btn mt-4 inline-flex w-full items-center justify-center rounded-xl border border-line px-4 py-2.5 text-sm font-semibold text-ink transition hover:border-royal hover:text-royal" data-i18n="exSelect">
+                この業種で見積もる
+              </button>
+            </div>
+          </article>
+
+          <article class="reveal overflow-hidden rounded-2xl border border-line bg-white shadow-sm" style="transition-delay:160ms">
+            <div class="preview-home relative h-44 p-5 text-white">
+              <div class="absolute inset-0 opacity-25" style="background-image:linear-gradient(135deg,#ffffff14 25%,transparent 25%),linear-gradient(225deg,#ffffff14 25%,transparent 25%);background-size:24px 24px;"></div>
+              <div class="relative">
+                <p class="text-xs uppercase tracking-widest text-white/70">Demo 03</p>
+                <h3 class="mt-2 text-xl font-bold" data-i18n="ex3Title">住宅サービス・清掃・工事</h3>
+                <p class="mt-8 inline-block rounded-md bg-white/15 px-3 py-1 text-xs backdrop-blur" data-i18n="ex3Tag">施工例・見積・連絡</p>
+              </div>
+            </div>
+            <div class="p-5">
+              <p class="text-sm text-slateText/75" data-i18n="ex3Desc">リフォーム・清掃・工事のサービス一覧と写真ギャラリーで信頼を構築。</p>
+              <button type="button" data-segment="services" class="segment-btn mt-4 inline-flex w-full items-center justify-center rounded-xl border border-line px-4 py-2.5 text-sm font-semibold text-ink transition hover:border-royal hover:text-royal" data-i18n="exSelect">
+                この業種で見積もる
+              </button>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Simulator -->
+    <section id="simulator" class="bg-white py-20 sm:py-24">
+      <div class="mx-auto max-w-6xl px-4 sm:px-6">
+        <div class="reveal max-w-2xl">
+          <p class="text-sm font-semibold tracking-wide text-royal" data-i18n="simEyebrow">シミュレーター</p>
+          <h2 class="mt-2 text-3xl font-bold tracking-tight text-ink" data-i18n="simTitle">プロジェクト見積シミュレーター</h2>
+          <p class="mt-3 text-slateText/75" data-i18n="simSubtitle">業種とサービスを選ぶと、円建ての概算レンジがすぐ表示されます。</p>
+        </div>
+
+        <div class="reveal mt-12 grid gap-8 lg:grid-cols-5">
+          <form id="quoteForm" class="space-y-8 rounded-2xl border border-line bg-ice/60 p-6 lg:col-span-3 sm:p-8">
+            <div>
+              <label for="companyName" class="text-sm font-semibold text-ink" data-i18n="simCompany">1) 会社名・店舗名（任意）</label>
+              <input id="companyName" name="company" type="text" autocomplete="organization" class="mt-3 w-full rounded-xl border border-line bg-white px-4 py-3 text-sm text-ink outline-none ring-royal/30 transition placeholder:text-slateText/40 focus:ring-2" data-i18n-placeholder="companyPlaceholder" placeholder="例）浜松モータース" />
+            </div>
+
+            <fieldset>
+              <legend class="text-sm font-semibold text-ink" data-i18n="simBusiness">2) 業種</legend>
+              <div class="mt-3 grid gap-3 sm:grid-cols-2">
+                <label class="flex cursor-pointer items-center gap-3 rounded-xl border border-line bg-white px-4 py-3 text-sm has-[:checked]:border-royal has-[:checked]:bg-blue-50">
+                  <input type="radio" name="segment" value="auto" class="accent-royal" />
+                  <span data-i18n="segAuto">自動車・整備</span>
+                </label>
+                <label class="flex cursor-pointer items-center gap-3 rounded-xl border border-line bg-white px-4 py-3 text-sm has-[:checked]:border-royal has-[:checked]:bg-blue-50">
+                  <input type="radio" name="segment" value="clinic" class="accent-royal" />
+                  <span data-i18n="segClinic">クリニック・美容</span>
+                </label>
+                <label class="flex cursor-pointer items-center gap-3 rounded-xl border border-line bg-white px-4 py-3 text-sm has-[:checked]:border-royal has-[:checked]:bg-blue-50">
+                  <input type="radio" name="segment" value="retail" class="accent-royal" />
+                  <span data-i18n="segRetail">飲食・小売</span>
+                </label>
+                <label class="flex cursor-pointer items-center gap-3 rounded-xl border border-line bg-white px-4 py-3 text-sm has-[:checked]:border-royal has-[:checked]:bg-blue-50">
+                  <input type="radio" name="segment" value="services" class="accent-royal" checked />
+                  <span data-i18n="segServices">サービス・建設</span>
+                </label>
+                <label class="flex cursor-pointer items-center gap-3 rounded-xl border border-line bg-white px-4 py-3 text-sm has-[:checked]:border-royal has-[:checked]:bg-blue-50 sm:col-span-2">
+                  <input type="radio" name="segment" value="other" class="accent-royal" />
+                  <span data-i18n="segOther">その他</span>
+                </label>
+              </div>
+            </fieldset>
+
+            <fieldset>
+              <legend class="text-sm font-semibold text-ink" data-i18n="simServices">3) 必要なサービス（複数可）</legend>
+              <div class="mt-3 space-y-3">
+                <label class="check-card flex cursor-pointer items-start gap-3 rounded-xl border border-line bg-white px-4 py-3">
+                  <input type="checkbox" name="svc" value="site" data-min="50000" data-max="120000" class="mt-1 accent-royal" checked />
+                  <span class="flex-1">
+                    <span class="block text-sm font-medium text-ink" data-i18n="svc1Title">サイト制作・LP</span>
+                    <span class="mt-0.5 block text-xs text-slateText/60">¥50,000 〜 ¥120,000</span>
+                  </span>
+                </label>
+                <label class="check-card flex cursor-pointer items-start gap-3 rounded-xl border border-line bg-white px-4 py-3">
+                  <input type="checkbox" name="svc" value="quote" data-min="20000" data-max="45000" class="mt-1 accent-royal" />
+                  <span class="flex-1">
+                    <span class="block text-sm font-medium text-ink" data-i18n="svc2Title">自動見積もりフォーム</span>
+                    <span class="mt-0.5 block text-xs text-slateText/60">+¥20,000 〜 ¥45,000</span>
+                  </span>
+                </label>
+                <label class="check-card flex cursor-pointer items-start gap-3 rounded-xl border border-line bg-white px-4 py-3">
+                  <input type="checkbox" name="svc" value="i18n" data-min="15000" data-max="35000" class="mt-1 accent-royal" />
+                  <span class="flex-1">
+                    <span class="block text-sm font-medium text-ink" data-i18n="svc3Title">多言語対応・日英葡</span>
+                    <span class="mt-0.5 block text-xs text-slateText/60">+¥15,000 〜 ¥35,000</span>
+                  </span>
+                </label>
+                <label class="check-card flex cursor-pointer items-start gap-3 rounded-xl border border-line bg-white px-4 py-3">
+                  <input type="checkbox" name="svc" value="catalog" data-min="50000" data-max="100000" class="mt-1 accent-royal" />
+                  <span class="flex-1">
+                    <span class="block text-sm font-medium text-ink" data-i18n="svc4Title">デジタルカタログ</span>
+                    <span class="mt-0.5 block text-xs text-slateText/60">¥50,000 〜 ¥100,000</span>
+                  </span>
+                </label>
+              </div>
+            </fieldset>
+
+            <fieldset>
+              <legend class="text-sm font-semibold text-ink" data-i18n="simUrgency">4) 希望納期</legend>
+              <div class="mt-3 grid gap-3 sm:grid-cols-3">
+                <label class="flex cursor-pointer items-center gap-2 rounded-xl border border-line bg-white px-4 py-3 text-sm has-[:checked]:border-royal has-[:checked]:bg-blue-50">
+                  <input type="radio" name="urgency" value="48h" class="accent-royal" checked />
+                  <span data-i18n="urg48">最短48時間</span>
+                </label>
+                <label class="flex cursor-pointer items-center gap-2 rounded-xl border border-line bg-white px-4 py-3 text-sm has-[:checked]:border-royal has-[:checked]:bg-blue-50">
+                  <input type="radio" name="urgency" value="week" class="accent-royal" />
+                  <span data-i18n="urgWeek">今週中</span>
+                </label>
+                <label class="flex cursor-pointer items-center gap-2 rounded-xl border border-line bg-white px-4 py-3 text-sm has-[:checked]:border-royal has-[:checked]:bg-blue-50">
+                  <input type="radio" name="urgency" value="consult" class="accent-royal" />
+                  <span data-i18n="urgConsult">相談のみ</span>
+                </label>
+              </div>
+            </fieldset>
+          </form>
+
+          <aside class="flex flex-col rounded-2xl border border-ink bg-ink p-6 text-white shadow-soft lg:sticky lg:top-24 lg:col-span-2 lg:self-start sm:p-8">
+            <div>
+              <p class="text-sm font-medium text-white/60" data-i18n="simEstimateLabel">概算レンジ（円）</p>
+              <p id="estimateRange" class="mt-3 text-3xl font-bold tracking-tight sm:text-4xl" aria-live="polite">¥50,000 〜 ¥120,000</p>
+              <p id="estimateHint" class="mt-2 text-xs text-blue-200/80" data-i18n="simLiveHint">選択するたびにレンジが更新されます</p>
+              <div class="mt-6 space-y-3 border-t border-white/10 pt-6 text-sm">
+                <div class="flex items-center justify-between gap-3">
+                  <span class="text-white/60" data-i18n="simDeliveryLabel">納期目安</span>
+                  <span id="deliveryLabel" class="font-semibold">最短48時間</span>
+                </div>
+                <div class="flex items-start justify-between gap-3">
+                  <span class="text-white/60" data-i18n="simSelectedLabel">選択サービス</span>
+                  <span id="selectedServices" class="max-w-[60%] text-right font-medium leading-snug">サイト制作・LP</span>
+                </div>
+              </div>
+              <p class="mt-6 text-xs leading-relaxed text-white/50" data-i18n="simDisclaimer">※正式なお見積もりは無料です。内容により金額は前後します。</p>
+            </div>
+
+            <div class="mt-8 space-y-3">
+              <a id="waBtn" href="#" target="_blank" rel="noopener noreferrer" class="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-whatsapp px-4 py-3.5 text-sm font-semibold text-white transition hover:bg-green-700">
+                <svg class="h-5 w-5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.52 3.48A11.86 11.86 0 0012.06 0C5.46 0 .1 5.36.1 11.96c0 2.11.55 4.17 1.6 5.98L0 24l6.23-1.63a11.9 11.9 0 005.8 1.48h.01c6.6 0 11.96-5.36 11.96-11.96 0-3.19-1.24-6.19-3.48-8.41zM12.04 21.8h-.01a9.84 9.84 0 01-5.01-1.37l-.36-.21-3.7.97.99-3.6-.24-.37a9.82 9.82 0 01-1.5-5.24c0-5.43 4.42-9.85 9.86-9.85 2.63 0 5.1 1.03 6.96 2.89a9.8 9.8 0 012.89 6.96c0 5.43-4.42 9.82-9.84 9.82zm5.4-7.38c-.3-.15-1.75-.86-2.02-.96-.27-.1-.47-.15-.67.15-.2.3-.77.96-.94 1.16-.17.2-.35.22-.64.07-.3-.15-1.25-.46-2.38-1.47-.88-.78-1.47-1.75-1.64-2.04-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.07-.15-.67-1.61-.92-2.2-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.22 3.08c.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.63.71.23 1.36.2 1.87.12.57-.09 1.75-.72 2-1.41.25-.7.25-1.29.17-1.41-.07-.12-.27-.2-.57-.35z"/></svg>
+                <span data-i18n="btnWhatsApp">WhatsAppで送る</span>
+              </a>
+              <button id="lineBtn" type="button" class="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-linegreen px-4 py-3.5 text-sm font-semibold text-white transition hover:brightness-95">
+                <svg class="h-5 w-5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M19.8 10.3c0-3.7-3.7-6.7-8.2-6.7S3.4 6.6 3.4 10.3c0 3.3 2.9 6.1 6.9 6.6.27.06.64.18.73.42.08.22.05.57.03.79 0 0-.1.64-.13.77-.07.26-.32.99.93.54 1.25-.45 6.74-3.97 9.19-6.8.17-.2.27-.44.27-.7.1-2.5-2.08-4.32-3.42-4.62z"/></svg>
+                <span data-i18n="btnLine">LINE用にコピー</span>
+              </button>
+              <p class="text-center text-xs text-white/45" data-i18n="lineHint">LINE: 070-2227-5634 に貼り付けて送信</p>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section id="faq" class="bg-ice py-20 sm:py-24">
+      <div class="mx-auto max-w-3xl px-4 sm:px-6">
+        <div class="reveal text-center">
+          <p class="text-sm font-semibold tracking-wide text-royal">FAQ</p>
+          <h2 class="mt-2 text-3xl font-bold tracking-tight text-ink" data-i18n="faqTitle">よくあるご質問</h2>
+        </div>
+
+        <div class="reveal mt-10 divide-y divide-line rounded-2xl border border-line bg-white">
+          <div class="faq-item px-5 py-4 sm:px-6">
+            <button type="button" class="faq-toggle flex w-full items-center justify-between gap-4 text-left" aria-expanded="false">
+              <span class="font-semibold text-ink" data-i18n="faq1Q">本当に48時間以内に納品できますか？</span>
+              <svg class="faq-chevron h-5 w-5 shrink-0 text-slateText/50 transition" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+            </button>
+            <div class="faq-answer text-sm leading-relaxed text-slateText/75" data-i18n="faq1A">標準構成のLP・サイトであれば最短48時間での納品が可能です。ページ数やカスタム機能が多い場合は、ヒアリング時に現実的なスケジュールをご提案します。</div>
+          </div>
+          <div class="faq-item px-5 py-4 sm:px-6">
+            <button type="button" class="faq-toggle flex w-full items-center justify-between gap-4 text-left" aria-expanded="false">
+              <span class="font-semibold text-ink" data-i18n="faq2Q">月額の維持費はかかりますか？</span>
+              <svg class="faq-chevron h-5 w-5 shrink-0 text-slateText/50 transition" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+            </button>
+            <div class="faq-answer text-sm leading-relaxed text-slateText/75" data-i18n="faq2A">制作費は基本的に一括です。ドメイン・サーバー等の実費、または任意の保守プランのみ別途となります。必須の高額月額はありません。</div>
+          </div>
+          <div class="faq-item px-5 py-4 sm:px-6">
+            <button type="button" class="faq-toggle flex w-full items-center justify-between gap-4 text-left" aria-expanded="false">
+              <span class="font-semibold text-ink" data-i18n="faq3Q">日本語・ポルトガル語・英語に対応できますか？</span>
+              <svg class="faq-chevron h-5 w-5 shrink-0 text-slateText/50 transition" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+            </button>
+            <div class="faq-answer text-sm leading-relaxed text-slateText/75" data-i18n="faq3A">はい。同一サイト内で日・英・葡を切り替えられる多言語対応をオプションで追加できます。在日ブラジル人のお客様や海外顧客向けにも最適です。</div>
+          </div>
+          <div class="faq-item px-5 py-4 sm:px-6">
+            <button type="button" class="faq-toggle flex w-full items-center justify-between gap-4 text-left" aria-expanded="false">
+              <span class="font-semibold text-ink" data-i18n="faq4Q">LINEやWhatsAppとの連携はできますか？</span>
+              <svg class="faq-chevron h-5 w-5 shrink-0 text-slateText/50 transition" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+            </button>
+            <div class="faq-answer text-sm leading-relaxed text-slateText/75" data-i18n="faq4A">できます。ボタンから直接チャットを開き、見積サマリー付きで送信する導線を標準で組み込みます。</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Final CTA -->
+    <section id="contact" class="relative overflow-hidden bg-ink py-20 text-white sm:py-24">
+      <div class="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_80%_20%,rgba(37,99,235,0.28),transparent_55%)]"></div>
+      <div class="reveal relative mx-auto max-w-3xl px-4 text-center sm:px-6">
+        <p class="text-sm font-semibold tracking-wide text-blue-300" data-i18n="finalEyebrow">次の一歩</p>
+        <h2 class="mt-3 text-3xl font-bold tracking-tight sm:text-4xl" data-i18n="finalTitle">まずは無料で概算を確認しませんか</h2>
+        <p class="mx-auto mt-4 max-w-xl text-base text-white/70" data-i18n="finalSubtitle">シミュレーターでレンジを見て、そのまま LINE / WhatsApp へ。押し売りはしません。</p>
+        <div class="mt-8 flex flex-wrap items-center justify-center gap-3">
+          <a href="#simulator" class="inline-flex items-center justify-center rounded-xl bg-royal px-6 py-3.5 text-sm font-semibold text-white transition hover:bg-blue-600" data-i18n="heroCtaPrimary">プロジェクトをシミュレート</a>
+          <a href="https://wa.me/817022275634" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center rounded-xl border border-white/20 bg-white/5 px-6 py-3.5 text-sm font-semibold text-white transition hover:bg-white/10" data-i18n="heroCtaSecondary">WhatsAppで相談</a>
+          <a id="bookingBtnFinal" href="#" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center rounded-xl border border-blue-300/40 bg-blue-500/20 px-6 py-3.5 text-sm font-semibold text-white transition hover:bg-blue-500/30" data-i18n="bookingCta">15分ヒアリング予約</a>
+        </div>
+        <p class="mt-5 text-xs text-white/45" data-i18n-slots>今週の制作枠: 残り2</p>
+      </div>
+    </section>
+  </main>
+
+  <!-- Live demo modal -->
+  <div id="liveDemoModal" class="demo-modal fixed inset-0 z-[75] flex items-end justify-center bg-ink/55 p-3 sm:items-center sm:p-6" role="dialog" aria-modal="true" aria-labelledby="demoTitle" hidden>
+    <div class="demo-panel max-h-[92vh] w-full max-w-3xl overflow-hidden rounded-2xl bg-white shadow-soft">
+      <div class="flex items-center justify-between border-b border-line px-4 py-3 sm:px-5">
+        <div>
+          <p class="text-xs font-medium text-royal" data-i18n="baLiveDemo">ライブデモを見る</p>
+          <h3 id="demoTitle" class="text-base font-bold text-ink" data-i18n="ex1Title">車検・整備工場</h3>
+        </div>
+        <button type="button" id="closeLiveDemo" class="rounded-lg border border-line px-3 py-1.5 text-sm font-medium text-ink hover:bg-ice" data-i18n="demoClose">閉じる</button>
+      </div>
+      <div class="max-h-[calc(92vh-3.5rem)] overflow-y-auto">
+        <div class="ba-after px-5 py-8 text-white sm:px-8">
+          <p class="text-xs tracking-[0.2em] text-white/60">HAMAMATSU AUTO CARE</p>
+          <h4 class="mt-2 text-2xl font-bold sm:text-3xl" data-i18n="demoHero">車検・整備・オイル交換。LINEで即相談。</h4>
+          <p class="mt-3 max-w-lg text-sm text-white/80" data-i18n="demoSub">料金目安・所要時間・予約導線をスマホ第一で整理したデモLPです。</p>
+          <div class="mt-6 flex flex-wrap gap-2">
+            <span class="rounded-md bg-white/15 px-3 py-1 text-xs" data-i18n="demoChip1">車検 ¥29,800〜</span>
+            <span class="rounded-md bg-white/15 px-3 py-1 text-xs" data-i18n="demoChip2">当日預かり可</span>
+            <span class="rounded-md bg-white/15 px-3 py-1 text-xs">LINE / WhatsApp</span>
+          </div>
+        </div>
+        <div class="grid gap-3 bg-ice p-5 sm:grid-cols-3 sm:p-6">
+          <div class="rounded-xl border border-line bg-white p-4">
+            <p class="text-sm font-semibold text-ink" data-i18n="demoCard1Title">車検パック</p>
+            <p class="mt-1 text-xs text-slateText/70" data-i18n="demoCard1Desc">法定費用別。LINEで概算。</p>
+          </div>
+          <div class="rounded-xl border border-line bg-white p-4">
+            <p class="text-sm font-semibold text-ink" data-i18n="demoCard2Title">オイル交換</p>
+            <p class="mt-1 text-xs text-slateText/70" data-i18n="demoCard2Desc">待ち時間の目安を表示。</p>
+          </div>
+          <div class="rounded-xl border border-line bg-white p-4">
+            <p class="text-sm font-semibold text-ink" data-i18n="demoCard3Title">ロードサービス</p>
+            <p class="mt-1 text-xs text-slateText/70" data-i18n="demoCard3Desc">緊急連絡をすぐ発信。</p>
+          </div>
+        </div>
+        <div class="flex flex-wrap gap-2 border-t border-line px-5 py-4 sm:px-6">
+          <button type="button" data-segment="auto" class="segment-btn close-demo-then-segment inline-flex items-center justify-center rounded-xl bg-royal px-4 py-2.5 text-sm font-semibold text-white" data-i18n="exSelect">この業種で見積もる</button>
+          <a href="https://wa.me/817022275634" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center rounded-xl border border-line px-4 py-2.5 text-sm font-semibold text-ink" data-i18n="heroCtaSecondary">WhatsAppで相談</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="border-t border-line bg-white py-12">
+    <div class="mx-auto flex max-w-6xl flex-col gap-6 px-4 sm:flex-row sm:items-end sm:justify-between sm:px-6">
+      <div>
+        <p class="text-lg font-bold text-ink">Seven Byte</p>
+        <p class="mt-1 text-sm text-slateText/70">Hamamatsu, Shizuoka, Japan</p>
+        <p class="mt-3 text-sm text-slateText/80">
+          <span data-i18n="footerPhone">電話 / WhatsApp</span>:
+          <a class="font-medium text-royal hover:underline" href="https://wa.me/817022275634">070-2227-5634</a>
+          <span class="text-slateText/50">(+81 70-2227-5634)</span>
+        </p>
+      </div>
+      <p class="text-sm text-slateText/50">© 2026 Seven Byte. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      'use strict';
+
+      var WA_NUMBER = '817022275634';
+      // Edit weekly capacity here (shown as honest scarcity). Set to 0 to hide the banner.
+      var WEEKLY_SLOTS_LEFT = 2;
+      // Optional Calendly / Google Appointment URL. Empty = WhatsApp briefing message.
+      var BOOKING_URL = '';
+      var currentLang = 'ja';
+
+      var i18n = {
+        ja: {
+          pageTitle: 'Seven Byte | 日本の事業者向けサイト制作',
+          navServices: 'サービス・料金',
+          navProcess: '進め方',
+          navPortfolio: '事例',
+          navSimulator: 'シミュレーター',
+          navFaq: 'FAQ',
+          navCta: '相談する',
+          heroTitle: '日本の事業者向け。<br />最短48時間でサイト納品。',
+          heroSubtitle: 'サイト制作・LP、自動見積もりフォーム、日英葡の多言語対応、LINE / WhatsApp連携まで。浜松を拠点に、わかりやすく・すばやくお届けします。',
+          heroCtaPrimary: 'プロジェクトをシミュレート',
+          heroCtaSecondary: 'WhatsAppで相談',
+          bookingCta: '15分ヒアリング予約',
+          bookingMsg: '15分ヒアリングの予約希望です。候補日程を相談したいです。',
+          slotsLabel: '今週の制作枠: 残り{n}',
+          trustFree: 'お見積もり無料',
+          trustFast: '最短48時間納品',
+          trustLocal: '浜松拠点・日英葡対応',
+          skipLink: '本文へスキップ',
+          simLiveHint: '選択するたびにレンジが更新されます',
+          finalEyebrow: '次の一歩',
+          finalTitle: 'まずは無料で概算を確認しませんか',
+          finalSubtitle: 'シミュレーターでレンジを見て、そのまま LINE / WhatsApp へ。押し売りはしません。',
+          heroCardLabel: '納品スピード',
+          heroCardValue: '最短 48 時間',
+          heroPoint1: 'スマホ最適化のLP / サイト',
+          heroPoint2: '画面上で見積もりをシミュレート',
+          heroPoint3: '日本語 / ポルトガル語 / 英語',
+          heroPoint4: 'LINE・WhatsAppでそのまま問い合わせ',
+          statSites: '公開サイト / LP',
+          statSpeed: '標準構成の最短納品',
+          statLang: '地元＋国際のお客様対応',
+          t1Quote: '「車検の問い合わせがLINEで増えた。スマホでも見やすくて助かります。」',
+          t1Name: '高橋様 · 浜松市 車検整備',
+          t2Quote: '「日・葡・英で切り替えできるので、外国人のお客様にも説明しやすい。」',
+          t2Name: 'Oliveira様 · 磐田市 美容サロン',
+          t3Quote: '「見積シミュレーター付きで、相談の質が上がった。納品も早かった。」',
+          t3Name: '鈴木様 · 静岡県 住宅リフォーム',
+          servicesEyebrow: 'サービス・料金',
+          servicesTitle: '明確な料金目安で、すぐ検討できます',
+          servicesSubtitle: '必要なものだけを組み合わせ。すべて円建てで表示します。',
+          sealFree: '見積無料',
+          sealNoPush: '押し売りなし',
+          sealRevision: '修正1回込み',
+          svc1Title: 'サイト制作・LP',
+          svc1Desc: 'スマホとPCで速く・見やすく。問い合わせにつながる構成に最適化します。',
+          svc2Title: '自動見積もりフォーム',
+          svc2Desc: '訪問者が画面上でサービスを選び、完成した見積サマリーをLINE / WhatsAppへ送信。',
+          svc3Title: '多言語対応・日英葡',
+          svc3Desc: '同じサイト内で日本語・ポルトガル語・英語を切り替え。地元と国際の両方のお客様へ。',
+          svc4Title: 'デジタルカタログ',
+          svc4Desc: 'サービス・プラン・商品を整理したオンライン展示。各項目からすぐ問い合わせ可能。',
+          priceNote: '※内容・ページ構成により変動します。お見積もりは無料です。',
+          compareTitle: 'シンプル比較',
+          compareSubtitle: 'まずはLPだけでも、セットでも始められます。',
+          compareBasicLabel: 'ベーシック',
+          compareBasicTitle: 'LP / サイトのみ',
+          compareBasicDesc: 'スマホ最適化の1サイト。問い合わせボタン付き。',
+          comparePlusLabel: 'おすすめ',
+          comparePlusTitle: 'LP + 見積 + 日英葡',
+          comparePlusDesc: '自動見積もりと3言語切替までセット。問い合わせの質が上がります。',
+          processEyebrow: '進め方',
+          processTitle: 'シンプルな3ステップ',
+          processSubtitle: '打ち合わせから公開まで、迷わず進められます。',
+          step1Title: '15分のヒアリング',
+          step1Desc: 'オンライン、または浜松エリアにて。業種・目的・必須ページを短時間で整理します。',
+          step2Title: '制作・設定（最短48時間）',
+          step2Desc: 'デザイン、文言、見積もり機能、多言語切替までを一気に構築します。',
+          step3Title: '公開・問い合わせ開始',
+          step3Desc: '公開後すぐにLINE / WhatsAppでお問い合わせを受け取れる状態にします。',
+          portfolioEyebrow: '事例',
+          portfolioTitle: '業種別のデモ構成',
+          portfolioSubtitle: 'クリックするとシミュレーターに業種がセットされます。',
+          baBefore: 'Before',
+          baAfter: 'After',
+          baBeforeNote: '名刺サイト・連絡先が埋もれ、スマホで読みにくい状態。',
+          baAfterNote: '料金・予約・LINEが第一画面。問い合わせ導線が明確。',
+          baLiveDemo: 'ライブデモを見る',
+          demoClose: '閉じる',
+          demoHero: '車検・整備・オイル交換。LINEで即相談。',
+          demoSub: '料金目安・所要時間・予約導線をスマホ第一で整理したデモLPです。',
+          demoChip1: '車検 ¥29,800〜',
+          demoChip2: '当日預かり可',
+          demoCard1Title: '車検パック',
+          demoCard1Desc: '法定費用別。LINEで概算。',
+          demoCard2Title: 'オイル交換',
+          demoCard2Desc: '待ち時間の目安を表示。',
+          demoCard3Title: 'ロードサービス',
+          demoCard3Desc: '緊急連絡をすぐ発信。',
+          ex1Title: '車検・整備工場',
+          ex1Tag: '予約・料金案内・LINE',
+          ex1Desc: '車検・オイル交換・ロードサービスのメニューを整理し、すぐ相談できるLP。',
+          ex2Title: '美容サロン・クリニック',
+          ex2Tag: 'メニュー・症例・予約導線',
+          ex2Desc: '施術メニューと料金を美しく提示し、予約・相談をスムーズに。',
+          ex3Title: '住宅サービス・清掃・工事',
+          ex3Tag: '施工例・見積・連絡',
+          ex3Desc: 'リフォーム・清掃・工事のサービス一覧と写真ギャラリーで信頼を構築。',
+          exSelect: 'この業種で見積もる',
+          simEyebrow: 'シミュレーター',
+          simTitle: 'プロジェクト見積シミュレーター',
+          simSubtitle: '業種とサービスを選ぶと、円建ての概算レンジがすぐ表示されます。',
+          simCompany: '1) 会社名・店舗名（任意）',
+          companyPlaceholder: '例）浜松モータース',
+          simBusiness: '2) 業種',
+          simServices: '3) 必要なサービス（複数可）',
+          simUrgency: '4) 希望納期',
+          segAuto: '自動車・整備',
+          segClinic: 'クリニック・美容',
+          segRetail: '飲食・小売',
+          segServices: 'サービス・建設',
+          segOther: 'その他',
+          urg48: '最短48時間',
+          urgWeek: '今週中',
+          urgConsult: '相談のみ',
+          simEstimateLabel: '概算レンジ（円）',
+          simDeliveryLabel: '納期目安',
+          simSelectedLabel: '選択サービス',
+          simDisclaimer: '※正式なお見積もりは無料です。内容により金額は前後します。',
+          btnWhatsApp: 'WhatsAppで送る',
+          btnLine: 'LINE用にコピー',
+          lineHint: 'LINE: 070-2227-5634 に貼り付けて送信',
+          faqTitle: 'よくあるご質問',
+          faq1Q: '本当に48時間以内に納品できますか？',
+          faq1A: '標準構成のLP・サイトであれば最短48時間での納品が可能です。ページ数やカスタム機能が多い場合は、ヒアリング時に現実的なスケジュールをご提案します。',
+          faq2Q: '月額の維持費はかかりますか？',
+          faq2A: '制作費は基本的に一括です。ドメイン・サーバー等の実費、または任意の保守プランのみ別途となります。必須の高額月額はありません。',
+          faq3Q: '日本語・ポルトガル語・英語に対応できますか？',
+          faq3A: 'はい。同一サイト内で日・英・葡を切り替えられる多言語対応をオプションで追加できます。在日ブラジル人のお客様や海外顧客向けにも最適です。',
+          faq4Q: 'LINEやWhatsAppとの連携はできますか？',
+          faq4A: 'できます。ボタンから直接チャットを開き、見積サマリー付きで送信する導線を標準で組み込みます。',
+          footerPhone: '電話 / WhatsApp',
+          toastCopied: 'コピーしました',
+          noneSelected: 'サービス未選択',
+          msgIntro: 'Seven Byte への見積依頼',
+          msgCompany: '会社名',
+          msgSegment: '業種',
+          msgServices: '希望サービス',
+          msgRange: '概算レンジ',
+          msgUrgency: '希望納期',
+          msgClosing: '詳細のご相談をお願いします。'
+        },
+        pt: {
+          pageTitle: 'Seven Byte | Sites para negócios no Japão',
+          navServices: 'Serviços e Preços',
+          navProcess: 'Como Funciona',
+          navPortfolio: 'Exemplos',
+          navSimulator: 'Simulador',
+          navFaq: 'FAQ',
+          navCta: 'Orçar',
+          heroTitle: 'Para negócios no Japão.<br />Site pronto em até 48 horas.',
+          heroSubtitle: 'Criação de site/LP, orçamentador interativo, suporte trilíngue JP/PT/EN e integração com LINE e WhatsApp. Base em Hamamatsu, entrega clara e rápida.',
+          heroCtaPrimary: 'Simular meu projeto',
+          heroCtaSecondary: 'Falar no WhatsApp',
+          bookingCta: 'Agendar briefing 15 min',
+          bookingMsg: 'Quero agendar um briefing de 15 minutos. Podemos alinhar horários?',
+          slotsLabel: 'Vagas de produção nesta semana: {n} restantes',
+          trustFree: 'Orçamento gratuito',
+          trustFast: 'Entrega em até 48h',
+          trustLocal: 'Base em Hamamatsu · JP/PT/EN',
+          skipLink: 'Ir para o conteúdo',
+          simLiveHint: 'A faixa atualiza a cada seleção',
+          finalEyebrow: 'Próximo passo',
+          finalTitle: 'Comece pelo orçamento gratuito',
+          finalSubtitle: 'Veja a faixa no simulador e envie direto no LINE ou WhatsApp. Sem pressão.',
+          heroCardLabel: 'Velocidade de entrega',
+          heroCardValue: 'Até 48 horas',
+          heroPoint1: 'LP / site otimizado para celular',
+          heroPoint2: 'Simulação de orçamento na tela',
+          heroPoint3: 'Japonês / Português / Inglês',
+          heroPoint4: 'Contato direto via LINE e WhatsApp',
+          statSites: 'Sites / LPs no ar',
+          statSpeed: 'Entrega mínima (estrutura padrão)',
+          statLang: 'Clientes locais e internacionais',
+          t1Quote: '“Aumentaram os contatos de shaken pelo LINE. No celular ficou bem claro.”',
+          t1Name: 'Takahashi · Oficina / shaken, Hamamatsu',
+          t2Quote: '“Com JP/PT/EN, fica fácil explicar para clientes estrangeiros.”',
+          t2Name: 'Oliveira · Salão, Iwata',
+          t3Quote: '“O simulador melhorou a qualidade dos orçamentos. Entrega rápida.”',
+          t3Name: 'Suzuki · Reformas, Shizuoka',
+          servicesEyebrow: 'Serviços e preços',
+          servicesTitle: 'Faixas claras para decidir com confiança',
+          servicesSubtitle: 'Combine só o que precisa. Valores exibidos em ienes (¥).',
+          sealFree: 'Orçamento grátis',
+          sealNoPush: 'Sem pressão de venda',
+          sealRevision: '1 rodada de ajustes inclusa',
+          svc1Title: 'Criação de Site / LP',
+          svc1Desc: 'Páginas rápidas, responsivas e focadas em conversão no celular e computador.',
+          svc2Title: 'Orçamentador Interativo',
+          svc2Desc: 'O visitante simula o serviço na tela e envia o resumo pronto direto no LINE ou WhatsApp.',
+          svc3Title: 'Página Trilíngue JP/PT/EN',
+          svc3Desc: 'Alternância de idioma no mesmo site para alcançar clientes locais e internacionais.',
+          svc4Title: 'Catálogo / Vitrine Digital',
+          svc4Desc: 'Vitrine organizada de serviços, planos ou itens com botão direto de contato.',
+          priceNote: '※O valor varia conforme o conteúdo e a estrutura das páginas. Orçamento gratuito.',
+          compareTitle: 'Comparativo simples',
+          compareSubtitle: 'Comece só com LP ou já no pacote completo.',
+          compareBasicLabel: 'Básico',
+          compareBasicTitle: 'Só LP / site',
+          compareBasicDesc: 'Um site mobile-first com botão de contato.',
+          comparePlusLabel: 'Recomendado',
+          comparePlusTitle: 'LP + orçamento + JP/PT/EN',
+          comparePlusDesc: 'Orçamentador e troca de idioma inclusos. Mais conversão.',
+          processEyebrow: 'Como funciona',
+          processTitle: 'Três passos simples',
+          processSubtitle: 'Do briefing à publicação, sem complicação.',
+          step1Title: 'Briefing de 15 minutos',
+          step1Desc: 'Online ou na região de Hamamatsu. Alinhamos segmento, objetivo e páginas essenciais.',
+          step2Title: 'Criação e configuração (até 48h)',
+          step2Desc: 'Design, textos, orçamentador e troca de idioma montados de forma integrada.',
+          step3Title: 'Publicação e contatos ativos',
+          step3Desc: 'No ar, pronto para receber contatos pelo LINE e WhatsApp.',
+          portfolioEyebrow: 'Exemplos',
+          portfolioTitle: 'Demonstrações por segmento',
+          portfolioSubtitle: 'Ao clicar, o segmento é pré-selecionado no simulador.',
+          baBefore: 'Antes',
+          baAfter: 'Depois',
+          baBeforeNote: 'Site cartão de visita, contato escondido, difícil no celular.',
+          baAfterNote: 'Preços, agenda e LINE na primeira dobra. Caminho claro para contato.',
+          baLiveDemo: 'Ver demo ao vivo',
+          demoClose: 'Fechar',
+          demoHero: 'Shaken, manutenção e óleo. Fale no LINE agora.',
+          demoSub: 'Demo de LP mobile-first com preços, tempo e caminho de reserva.',
+          demoChip1: 'Shaken desde ¥29,800',
+          demoChip2: 'Deixa o carro no mesmo dia',
+          demoCard1Title: 'Pacote shaken',
+          demoCard1Desc: 'Taxas legais à parte. Estimativa no LINE.',
+          demoCard2Title: 'Troca de óleo',
+          demoCard2Desc: 'Tempo de espera estimado na página.',
+          demoCard3Title: 'Assistência',
+          demoCard3Desc: 'Contato de emergência em um toque.',
+          ex1Title: 'Oficina & Shaken',
+          ex1Tag: 'Agenda · preços · LINE',
+          ex1Desc: 'LP com serviços de shaken, óleo e assistência, pronta para gerar contato.',
+          ex2Title: 'Clínica / Salão de beleza',
+          ex2Tag: 'Menu · cases · reserva',
+          ex2Desc: 'Apresentação elegante de procedimentos e preços com caminho claro para agendar.',
+          ex3Title: 'Serviços, limpeza e reformas',
+          ex3Tag: 'Obras · orçamento · contato',
+          ex3Desc: 'Lista de serviços e galeria de trabalhos para transmitir confiança.',
+          exSelect: 'Usar este segmento',
+          simEyebrow: 'Simulador',
+          simTitle: 'Simulador de projeto',
+          simSubtitle: 'Escolha o segmento e os serviços para ver a faixa estimada em ienes.',
+          simCompany: '1) Nome da empresa / loja (opcional)',
+          companyPlaceholder: 'Ex.: Hamamatsu Motors',
+          simBusiness: '2) Tipo de negócio',
+          simServices: '3) Serviços desejados (múltipla seleção)',
+          simUrgency: '4) Urgência / prazo',
+          segAuto: 'Automotivo / Oficina',
+          segClinic: 'Clínica / Estética',
+          segRetail: 'Restaurante / Comércio',
+          segServices: 'Serviços / Construção',
+          segOther: 'Outro',
+          urg48: 'Até 48h',
+          urgWeek: 'Esta semana',
+          urgConsult: 'Apenas consulta',
+          simEstimateLabel: 'Faixa estimada (¥)',
+          simDeliveryLabel: 'Prazo',
+          simSelectedLabel: 'Serviços',
+          simDisclaimer: '※Orçamento formal gratuito. O valor final pode variar conforme o escopo.',
+          btnWhatsApp: 'Enviar no WhatsApp',
+          btnLine: 'Copiar para LINE',
+          lineHint: 'Cole e envie no LINE: 070-2227-5634',
+          faqTitle: 'Perguntas frequentes',
+          faq1Q: 'A entrega em até 48 horas é real?',
+          faq1A: 'Sim, para LP/sites de estrutura padrão. Projetos com muitas páginas ou funções sob medida recebem um prazo realista já no briefing.',
+          faq2Q: 'Há custos mensais de manutenção?',
+          faq2A: 'A produção é em geral pagamento único. Domínio/servidor e planos opcionais de suporte ficam à parte — sem mensalidade alta obrigatória.',
+          faq3Q: 'Vocês atendem JP, PT e EN?',
+          faq3A: 'Sim. Podemos adicionar troca de idioma japonês, português e inglês no mesmo site — ideal para clientes locais e internacionais no Japão.',
+          faq4Q: 'Dá para integrar LINE e WhatsApp?',
+          faq4A: 'Sim. Incluímos botões que abrem o chat com resumo do orçamento, prontos para conversão.',
+          footerPhone: 'Telefone / WhatsApp',
+          toastCopied: 'Copiado',
+          noneSelected: 'Nenhum serviço selecionado',
+          msgIntro: 'Pedido de orçamento — Seven Byte',
+          msgCompany: 'Empresa',
+          msgSegment: 'Segmento',
+          msgServices: 'Serviços desejados',
+          msgRange: 'Faixa estimada',
+          msgUrgency: 'Prazo desejado',
+          msgClosing: 'Gostaria de conversar sobre os detalhes.'
+        },
+        en: {
+          pageTitle: 'Seven Byte | Websites for businesses in Japan',
+          navServices: 'Services & Pricing',
+          navProcess: 'How It Works',
+          navPortfolio: 'Examples',
+          navSimulator: 'Simulator',
+          navFaq: 'FAQ',
+          navCta: 'Get a Quote',
+          heroTitle: 'Built for businesses in Japan.<br />Live in as little as 48 hours.',
+          heroSubtitle: 'Website / LP creation, interactive quote forms, JP/PT/EN multilingual support, and LINE / WhatsApp integration. Based in Hamamatsu — clear, fast delivery.',
+          heroCtaPrimary: 'Simulate your project',
+          heroCtaSecondary: 'Chat on WhatsApp',
+          bookingCta: 'Book 15-min briefing',
+          bookingMsg: 'I would like to book a 15-minute briefing. Can we align on times?',
+          slotsLabel: 'Production slots this week: {n} left',
+          trustFree: 'Free quotes',
+          trustFast: 'Delivery in as little as 48h',
+          trustLocal: 'Based in Hamamatsu · JP/PT/EN',
+          skipLink: 'Skip to content',
+          simLiveHint: 'The range updates with every selection',
+          finalEyebrow: 'Next step',
+          finalTitle: 'Start with a free estimate',
+          finalSubtitle: 'Check the range in the simulator, then send it on LINE or WhatsApp. No hard sell.',
+          heroCardLabel: 'Delivery speed',
+          heroCardValue: 'As fast as 48 hours',
+          heroPoint1: 'Mobile-first LP / website',
+          heroPoint2: 'On-screen quote simulation',
+          heroPoint3: 'Japanese / Portuguese / English',
+          heroPoint4: 'Direct LINE & WhatsApp contact',
+          statSites: 'Sites / LPs launched',
+          statSpeed: 'Fastest standard delivery',
+          statLang: 'Local + international customers',
+          t1Quote: '“Shaken inquiries increased on LINE. Much clearer on mobile.”',
+          t1Name: 'Takahashi · Auto shop, Hamamatsu',
+          t2Quote: '“JP/PT/EN switching makes it easy with international clients.”',
+          t2Name: 'Oliveira · Beauty salon, Iwata',
+          t3Quote: '“The quote simulator improved lead quality. Fast delivery too.”',
+          t3Name: 'Suzuki · Home remodeling, Shizuoka',
+          servicesEyebrow: 'Services & pricing',
+          servicesTitle: 'Clear price ranges you can act on',
+          servicesSubtitle: 'Pick only what you need. All figures shown in yen (¥).',
+          sealFree: 'Free quotes',
+          sealNoPush: 'No hard sell',
+          sealRevision: '1 revision round included',
+          svc1Title: 'Website / Landing Page',
+          svc1Desc: 'Fast, responsive pages focused on conversion across phone and desktop.',
+          svc2Title: 'Interactive Quote Form',
+          svc2Desc: 'Visitors simulate services on screen and send a ready summary via LINE or WhatsApp.',
+          svc3Title: 'Trilingual JP / PT / EN',
+          svc3Desc: 'Language switching on the same site to reach local and international customers.',
+          svc4Title: 'Digital Catalog / Showcase',
+          svc4Desc: 'An organized showcase of services, plans, or items with direct contact buttons.',
+          priceNote: '※Prices vary by content and page structure. Quotes are free.',
+          compareTitle: 'Simple comparison',
+          compareSubtitle: 'Start with LP only, or go with the fuller set.',
+          compareBasicLabel: 'Basic',
+          compareBasicTitle: 'LP / website only',
+          compareBasicDesc: 'One mobile-first site with a contact button.',
+          comparePlusLabel: 'Recommended',
+          comparePlusTitle: 'LP + quotes + JP/PT/EN',
+          comparePlusDesc: 'Quote simulator and language switching included.',
+          processEyebrow: 'How it works',
+          processTitle: 'Three simple steps',
+          processSubtitle: 'From briefing to launch without friction.',
+          step1Title: '15-minute briefing',
+          step1Desc: 'Online or in the Hamamatsu area. We align on segment, goals, and must-have pages.',
+          step2Title: 'Build & setup (up to 48h)',
+          step2Desc: 'Design, copy, quote tools, and language switching assembled together.',
+          step3Title: 'Go live & take inquiries',
+          step3Desc: 'Published and ready to receive contacts on LINE and WhatsApp.',
+          portfolioEyebrow: 'Examples',
+          portfolioTitle: 'Segment demos',
+          portfolioSubtitle: 'Clicking a card preselects that segment in the simulator.',
+          baBefore: 'Before',
+          baAfter: 'After',
+          baBeforeNote: 'Business-card site, buried contact, hard to read on phones.',
+          baAfterNote: 'Pricing, booking, and LINE on the first screen. Clear path to inquire.',
+          baLiveDemo: 'View live demo',
+          demoClose: 'Close',
+          demoHero: 'Shaken, service, oil change. Message on LINE now.',
+          demoSub: 'A mobile-first demo LP with pricing, timing, and booking paths.',
+          demoChip1: 'Shaken from ¥29,800',
+          demoChip2: 'Same-day drop-off',
+          demoCard1Title: 'Shaken package',
+          demoCard1Desc: 'Legal fees separate. Estimate on LINE.',
+          demoCard2Title: 'Oil change',
+          demoCard2Desc: 'Wait-time guidance on the page.',
+          demoCard3Title: 'Roadside help',
+          demoCard3Desc: 'Emergency contact in one tap.',
+          ex1Title: 'Auto shop & shaken',
+          ex1Tag: 'Booking · pricing · LINE',
+          ex1Desc: 'An LP that organizes shaken, oil changes, and roadside help for quick inquiries.',
+          ex2Title: 'Beauty clinic / salon',
+          ex2Tag: 'Menus · cases · booking',
+          ex2Desc: 'Elegant presentation of treatments and pricing with a clear path to book.',
+          ex3Title: 'Home services & remodeling',
+          ex3Tag: 'Work · quotes · contact',
+          ex3Desc: 'Service list and project gallery that build trust for cleaning and construction.',
+          exSelect: 'Estimate this segment',
+          simEyebrow: 'Simulator',
+          simTitle: 'Project quote simulator',
+          simSubtitle: 'Choose a segment and services to see an estimated yen range instantly.',
+          simCompany: '1) Company / shop name (optional)',
+          companyPlaceholder: 'e.g. Hamamatsu Motors',
+          simBusiness: '2) Business type',
+          simServices: '3) Desired services (multi-select)',
+          simUrgency: '4) Urgency / timeline',
+          segAuto: 'Automotive / Workshop',
+          segClinic: 'Clinic / Beauty',
+          segRetail: 'Restaurant / Retail',
+          segServices: 'Services / Construction',
+          segOther: 'Other',
+          urg48: 'Within 48h',
+          urgWeek: 'This week',
+          urgConsult: 'Consultation only',
+          simEstimateLabel: 'Estimated range (¥)',
+          simDeliveryLabel: 'Timeline',
+          simSelectedLabel: 'Services',
+          simDisclaimer: '※Formal quotes are free. Final pricing may vary with scope.',
+          btnWhatsApp: 'Send via WhatsApp',
+          btnLine: 'Copy for LINE',
+          lineHint: 'Paste and send on LINE: 070-2227-5634',
+          faqTitle: 'Frequently asked questions',
+          faq1Q: 'Can you really deliver within 48 hours?',
+          faq1A: 'Yes for standard LP/site setups. Larger page counts or custom features get a realistic schedule during the briefing.',
+          faq2Q: 'Are there monthly maintenance fees?',
+          faq2A: 'Production is typically a one-time fee. Domain/hosting and optional support plans are separate — no mandatory high monthly fee.',
+          faq3Q: 'Do you support Japanese, Portuguese, and English?',
+          faq3A: 'Yes. We can add JP/PT/EN language switching on the same site — ideal for local and international customers in Japan.',
+          faq4Q: 'Can you integrate LINE and WhatsApp?',
+          faq4A: 'Yes. We include buttons that open chat with a quote summary ready to send.',
+          footerPhone: 'Phone / WhatsApp',
+          toastCopied: 'Copied',
+          noneSelected: 'No services selected',
+          msgIntro: 'Quote request — Seven Byte',
+          msgCompany: 'Company',
+          msgSegment: 'Segment',
+          msgServices: 'Desired services',
+          msgRange: 'Estimated range',
+          msgUrgency: 'Desired timeline',
+          msgClosing: 'I would like to discuss the details.'
+        }
+      };
+
+      function t(key) {
+        var pack = i18n[currentLang] || i18n.ja;
+        return pack[key] != null ? pack[key] : (i18n.ja[key] || key);
+      }
+
+      function formatYen(n) {
+        return '¥' + Number(n).toLocaleString('en-US');
+      }
+
+      function applyI18n() {
+        document.documentElement.lang = currentLang === 'ja' ? 'ja' : currentLang === 'pt' ? 'pt' : 'en';
+        document.title = t('pageTitle');
+        var ogTitle = document.querySelector('meta[property="og:title"]');
+        if (ogTitle) ogTitle.setAttribute('content', t('pageTitle'));
+        var ogLocale = document.querySelector('meta[property="og:locale"]');
+        if (ogLocale) {
+          ogLocale.setAttribute('content', currentLang === 'ja' ? 'ja_JP' : currentLang === 'pt' ? 'pt_BR' : 'en_US');
+        }
+
+        document.querySelectorAll('[data-i18n]').forEach(function (el) {
+          var key = el.getAttribute('data-i18n');
+          var value = t(key);
+          if (value.indexOf('<br') !== -1) {
+            el.innerHTML = value;
+          } else {
+            el.textContent = value;
+          }
+        });
+
+        document.querySelectorAll('[data-i18n-placeholder]').forEach(function (el) {
+          el.setAttribute('placeholder', t(el.getAttribute('data-i18n-placeholder')));
+        });
+
+        var slotsText = t('slotsLabel').replace('{n}', String(WEEKLY_SLOTS_LEFT));
+        document.querySelectorAll('[data-i18n-slots]').forEach(function (el) {
+          el.textContent = slotsText;
+        });
+        document.querySelectorAll('#slotsBanner').forEach(function (el) {
+          el.style.display = WEEKLY_SLOTS_LEFT > 0 ? '' : 'none';
+        });
+
+        document.querySelectorAll('.lang-btn').forEach(function (btn) {
+          btn.classList.toggle('active', btn.getAttribute('data-lang') === currentLang);
+        });
+
+        updateBookingLinks();
+        updateEstimate();
+      }
+
+      function getBookingHref() {
+        if (BOOKING_URL) return BOOKING_URL;
+        return 'https://wa.me/' + WA_NUMBER + '?text=' + encodeURIComponent(t('bookingMsg'));
+      }
+
+      function updateBookingLinks() {
+        var href = getBookingHref();
+        ['bookingBtnHero', 'bookingBtnProcess', 'bookingBtnFinal'].forEach(function (id) {
+          var el = document.getElementById(id);
+          if (el) el.setAttribute('href', href);
+        });
+      }
+
+      function getSelectedSegment() {
+        var el = document.querySelector('input[name="segment"]:checked');
+        return el ? el.value : 'other';
+      }
+
+      function getSegmentLabel(value) {
+        var map = {
+          auto: 'segAuto',
+          clinic: 'segClinic',
+          retail: 'segRetail',
+          services: 'segServices',
+          other: 'segOther'
+        };
+        return t(map[value] || 'segOther');
+      }
+
+      function getUrgencyValue() {
+        var el = document.querySelector('input[name="urgency"]:checked');
+        return el ? el.value : '48h';
+      }
+
+      function getUrgencyLabel(value) {
+        var map = { '48h': 'urg48', week: 'urgWeek', consult: 'urgConsult' };
+        return t(map[value] || 'urg48');
+      }
+
+      function getSelectedServices() {
+        return Array.prototype.slice.call(document.querySelectorAll('input[name="svc"]:checked'));
+      }
+
+      function updateEstimate() {
+        var checks = getSelectedServices();
+        var min = 0;
+        var max = 0;
+        var names = [];
+
+        checks.forEach(function (input) {
+          min += parseInt(input.getAttribute('data-min'), 10) || 0;
+          max += parseInt(input.getAttribute('data-max'), 10) || 0;
+          var titleEl = input.parentElement.querySelector('[data-i18n]');
+          names.push(titleEl ? t(titleEl.getAttribute('data-i18n')) : input.value);
+        });
+
+        var rangeEl = document.getElementById('estimateRange');
+        var selectedEl = document.getElementById('selectedServices');
+        var deliveryEl = document.getElementById('deliveryLabel');
+        var nextText = checks.length ? (formatYen(min) + ' 〜 ' + formatYen(max)) : '—';
+        var prevText = rangeEl.textContent;
+
+        if (!checks.length) {
+          selectedEl.textContent = t('noneSelected');
+        } else {
+          selectedEl.textContent = names.join(' · ');
+        }
+
+        rangeEl.textContent = nextText;
+        if (nextText !== prevText) {
+          rangeEl.classList.remove('estimate-pulse');
+          void rangeEl.offsetWidth;
+          rangeEl.classList.add('estimate-pulse');
+        }
+
+        deliveryEl.textContent = getUrgencyLabel(getUrgencyValue());
+        updateWhatsAppLink();
+      }
+
+      function buildSummary() {
+        var checks = getSelectedServices();
+        var min = 0;
+        var max = 0;
+        var names = [];
+
+        checks.forEach(function (input) {
+          min += parseInt(input.getAttribute('data-min'), 10) || 0;
+          max += parseInt(input.getAttribute('data-max'), 10) || 0;
+          var titleEl = input.parentElement.querySelector('[data-i18n]');
+          names.push(titleEl ? t(titleEl.getAttribute('data-i18n')) : input.value);
+        });
+
+        var range = checks.length ? (formatYen(min) + ' 〜 ' + formatYen(max)) : '—';
+        var companyInput = document.getElementById('companyName');
+        var company = companyInput ? companyInput.value.trim() : '';
+        var lines = [
+          t('msgIntro'),
+          ''
+        ];
+        if (company) lines.push(t('msgCompany') + ': ' + company);
+        lines.push(
+          t('msgSegment') + ': ' + getSegmentLabel(getSelectedSegment()),
+          t('msgServices') + ': ' + (names.length ? names.join(', ') : t('noneSelected')),
+          t('msgRange') + ': ' + range,
+          t('msgUrgency') + ': ' + getUrgencyLabel(getUrgencyValue()),
+          '',
+          t('msgClosing')
+        );
+        return lines.join('\n');
+      }
+
+      function updateWhatsAppLink() {
+        var url = 'https://wa.me/' + WA_NUMBER + '?text=' + encodeURIComponent(buildSummary());
+        document.getElementById('waBtn').setAttribute('href', url);
+      }
+
+      function showToast() {
+        var toast = document.getElementById('toast');
+        toast.classList.add('show');
+        clearTimeout(showToast._timer);
+        showToast._timer = setTimeout(function () {
+          toast.classList.remove('show');
+        }, 3200);
+      }
+
+      function copySummary() {
+        var text = buildSummary() + '\n\nLINE / WhatsApp: 070-2227-5634';
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(showToast).catch(fallbackCopy);
+        } else {
+          fallbackCopy();
+        }
+
+        function fallbackCopy() {
+          var ta = document.createElement('textarea');
+          ta.value = text;
+          ta.setAttribute('readonly', '');
+          ta.style.position = 'fixed';
+          ta.style.left = '-9999px';
+          document.body.appendChild(ta);
+          ta.select();
+          try { document.execCommand('copy'); } catch (e) {}
+          document.body.removeChild(ta);
+          showToast();
+        }
+      }
+
+      // Language
+      document.querySelectorAll('.lang-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          currentLang = btn.getAttribute('data-lang');
+          applyI18n();
+        });
+      });
+
+      // Mobile menu
+      var menuBtn = document.getElementById('menuBtn');
+      var mobileMenu = document.getElementById('mobileMenu');
+      menuBtn.addEventListener('click', function () {
+        var open = mobileMenu.classList.toggle('hidden') === false;
+        menuBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+      });
+      mobileMenu.querySelectorAll('a').forEach(function (link) {
+        link.addEventListener('click', function () {
+          mobileMenu.classList.add('hidden');
+          menuBtn.setAttribute('aria-expanded', 'false');
+        });
+      });
+
+      // Simulator listeners
+      document.getElementById('quoteForm').addEventListener('change', updateEstimate);
+      document.getElementById('companyName').addEventListener('input', updateWhatsAppLink);
+      document.getElementById('lineBtn').addEventListener('click', copySummary);
+
+      // Live demo modal
+      var liveDemoModal = document.getElementById('liveDemoModal');
+      function openDemo() {
+        liveDemoModal.hidden = false;
+        requestAnimationFrame(function () { liveDemoModal.classList.add('open'); });
+        document.body.style.overflow = 'hidden';
+      }
+      function closeDemo() {
+        liveDemoModal.classList.remove('open');
+        document.body.style.overflow = '';
+        setTimeout(function () { liveDemoModal.hidden = true; }, 250);
+      }
+      var openLiveDemo = document.getElementById('openLiveDemo');
+      if (openLiveDemo) openLiveDemo.addEventListener('click', openDemo);
+      document.querySelectorAll('.open-demo').forEach(function (btn) {
+        btn.addEventListener('click', openDemo);
+      });
+      document.getElementById('closeLiveDemo').addEventListener('click', closeDemo);
+      liveDemoModal.addEventListener('click', function (e) {
+        if (e.target === liveDemoModal) closeDemo();
+      });
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape' && liveDemoModal.classList.contains('open')) closeDemo();
+      });
+      document.querySelectorAll('.close-demo-then-segment').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          closeDemo();
+        });
+      });
+
+      // Portfolio → simulator
+      document.querySelectorAll('.segment-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var seg = btn.getAttribute('data-segment');
+          var radio = document.querySelector('input[name="segment"][value="' + seg + '"]');
+          if (radio) {
+            radio.checked = true;
+            updateEstimate();
+          }
+          document.getElementById('simulator').scrollIntoView({ behavior: 'smooth', block: 'start' });
+        });
+      });
+
+      // FAQ accordion
+      document.querySelectorAll('.faq-toggle').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var item = btn.closest('.faq-item');
+          var wasOpen = item.classList.contains('open');
+          document.querySelectorAll('.faq-item.open').forEach(function (el) {
+            el.classList.remove('open');
+            var openBtn = el.querySelector('.faq-toggle');
+            if (openBtn) openBtn.setAttribute('aria-expanded', 'false');
+          });
+          if (!wasOpen) {
+            item.classList.add('open');
+            btn.setAttribute('aria-expanded', 'true');
+          } else {
+            btn.setAttribute('aria-expanded', 'false');
+          }
+        });
+      });
+
+      // Mobile conversion bar + active nav
+      var mobileCta = document.getElementById('mobileCta');
+      var sectionIds = ['services', 'process', 'portfolio', 'simulator', 'faq'];
+      function syncChrome() {
+        var y = window.scrollY || 0;
+        var nearSimulator = false;
+        var sim = document.getElementById('simulator');
+        var contact = document.getElementById('contact');
+        if (sim) {
+          var simTop = sim.getBoundingClientRect().top;
+          var simBottom = sim.getBoundingClientRect().bottom;
+          nearSimulator = simTop < window.innerHeight * 0.55 && simBottom > window.innerHeight * 0.35;
+        }
+        var nearFinal = contact && contact.getBoundingClientRect().top < window.innerHeight * 0.45;
+        var menuOpen = !mobileMenu.classList.contains('hidden');
+        var showMobile = y > 280 && !nearSimulator && !nearFinal && !menuOpen;
+        mobileCta.classList.toggle('visible', showMobile);
+
+        var current = '';
+        sectionIds.forEach(function (id) {
+          var el = document.getElementById(id);
+          if (el && el.getBoundingClientRect().top <= 120) current = id;
+        });
+        document.querySelectorAll('header nav a.nav-link').forEach(function (link) {
+          var href = link.getAttribute('href').slice(1);
+          link.classList.toggle('active', href === current);
+        });
+      }
+      window.addEventListener('scroll', syncChrome, { passive: true });
+      window.addEventListener('resize', syncChrome);
+      menuBtn.addEventListener('click', function () { setTimeout(syncChrome, 0); });
+
+      // Reveal on scroll
+      var revealEls = document.querySelectorAll('.reveal');
+      if ('IntersectionObserver' in window) {
+        var io = new IntersectionObserver(function (entries) {
+          entries.forEach(function (entry) {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('visible');
+              io.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+        revealEls.forEach(function (el) { io.observe(el); });
+      } else {
+        revealEls.forEach(function (el) { el.classList.add('visible'); });
+      }
+
+      applyI18n();
+      syncChrome();
+    })();
+  </script>
+</body>
+</html>
