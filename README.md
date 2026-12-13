@@ -1,13 +1,11 @@
 # Seven Byte
 
-Premium institutional website for Seven Byte — a Japanese technology company focused on AI, business automation, and system development.
+Landing page for Seven Byte — website / LP production for Japanese businesses (Hamamatsu). Multilingual JP / PT / EN, quote simulator, LINE / WhatsApp contact.
 
 ## Stack
 
-- Next.js / React / TypeScript
-- Tailwind CSS
-- Three.js / React Three Fiber / Drei
-- Framer Motion
+- Static HTML landing (`public/landing/`)
+- Next.js (serves `/` → landing, plus robots/sitemap)
 
 ## Getting Started
 
@@ -16,7 +14,7 @@ npm install
 npm run dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000).
+Open [http://localhost:3000](http://localhost:3000) (redirects to the landing).
 
 ## Scripts
 

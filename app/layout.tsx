@@ -1,27 +1,7 @@
 import type { Metadata, Viewport } from "next";
-import { Inter, Noto_Sans_JP, Space_Grotesk } from "next/font/google";
 import { SITE } from "@/lib/constants";
 import { absoluteUrl, getSiteUrl } from "@/lib/site";
 import "./globals.css";
-
-const spaceGrotesk = Space_Grotesk({
-  variable: "--font-space-grotesk",
-  subsets: ["latin"],
-  display: "swap",
-});
-
-const inter = Inter({
-  variable: "--font-inter",
-  subsets: ["latin"],
-  display: "swap",
-});
-
-const notoSansJP = Noto_Sans_JP({
-  variable: "--font-noto-sans-jp",
-  subsets: ["latin"],
-  weight: ["400", "500", "700"],
-  display: "swap",
-});
 
 const siteUrl = getSiteUrl();
 
@@ -35,12 +15,12 @@ export const metadata: Metadata = {
   applicationName: SITE.name,
   keywords: [
     "Seven Byte",
-    "AI",
-    "業務自動化",
-    "システム開発",
-    "デジタルトランスフォーメーション",
-    "テクノロジー",
-    "企業向けシステム",
+    "サイト制作",
+    "ランディングページ",
+    "浜松",
+    "自動見積もり",
+    "多言語",
+    "LP",
   ],
   authors: [{ name: SITE.name }],
   creator: SITE.name,
@@ -74,12 +54,12 @@ export const metadata: Metadata = {
   icons: {
     icon: "/favicon.ico",
   },
-  category: "technology",
+  category: "business",
 };
 
 export const viewport: Viewport = {
-  themeColor: "#080B12",
-  colorScheme: "dark",
+  themeColor: "#0F172A",
+  colorScheme: "light",
   width: "device-width",
   initialScale: 1,
 };
@@ -92,7 +72,7 @@ function OrganizationJsonLd() {
     url: absoluteUrl("/"),
     description: SITE.metaDescription,
     slogan: SITE.slogan,
-    knowsAbout: ["AI", "業務自動化", "システム開発"],
+    knowsAbout: ["サイト制作", "ランディングページ", "自動見積もり", "多言語対応"],
   };
 
   return (
@@ -105,10 +85,7 @@ function OrganizationJsonLd() {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html
-      lang="ja"
-      className={`${spaceGrotesk.variable} ${inter.variable} ${notoSansJP.variable} h-full antialiased`}
-    >
+    <html lang="ja" className="h-full antialiased">
       <body className="min-h-full bg-background text-foreground">
         <OrganizationJsonLd />
         {children}
